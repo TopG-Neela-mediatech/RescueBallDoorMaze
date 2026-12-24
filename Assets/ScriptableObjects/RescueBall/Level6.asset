@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad8f307326772594a9cb10c4ae836bde, type: 3}
+  m_Name: Level6
+  m_EditorClassIdentifier: 
+  title: Free the Baby Fox
+  objective: Roll over switches 1, 2 and 3 in order, then reach the pocket to lift
+    the cage.
+  tip: Follow the spiral inwards. Each switch opens the gate ahead.
+  rescue: 5
+  friend: Fox pup
+  board: {fileID: 21300000, guid: 5e51ff423d9e2834d8f202094f1005f0, type: 3}
+  carve:
+  - x0: 2
+    y0: 2
+    x1: 10
+    y1: 2
+  - x0: 10
+    y0: 3
+    x1: 10
+    y1: 10
+  - x0: 2
+    y0: 10
+    x1: 10
+    y1: 10
+  - x0: 2
+    y0: 4
+    x1: 2
+    y1: 9
+  - x0: 2
+    y0: 4
+    x1: 8
+    y1: 4
+  - x0: 8
+    y0: 5
+    x1: 8
+    y1: 8
+  - x0: 4
+    y0: 8
+    x1: 8
+    y1: 8
+  start:
+    x: 4
+    y: 2
+  goal:
+    x: 4
+    y: 8
+  switches:
+  - number: 1
+    x: 2
+    y: 2
+    gate: 0
+    shutter: -1
+  - number: 2
+    x: 2
+    y: 10
+    gate: 1
+    shutter: -1
+  - number: 3
+    x: 8
+    y: 4
+    gate: 2
+    shutter: -1
+  gates:
+  - x: 10
+    y: 5
+  - x: 2
+    y: 7
+  - x: 8
+    y: 6
+  holes: []
+  shutters: []

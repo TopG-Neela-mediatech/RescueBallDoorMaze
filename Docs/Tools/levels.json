@@ -1,0 +1,814 @@
+{
+ "levels": [
+  {
+   "n": 1,
+   "title": "Open the Workshop Door",
+   "objective": "Roll the ball into the pocket to release the robot's door latch.",
+   "tip": "Hold a blue button to turn the board. The ball rolls downhill!",
+   "carve": [
+    {
+     "x0": 2,
+     "y0": 3,
+     "x1": 10,
+     "y1": 4
+    },
+    {
+     "x0": 9,
+     "y0": 3,
+     "x1": 10,
+     "y1": 8
+    },
+    {
+     "x0": 2,
+     "y0": 7,
+     "x1": 10,
+     "y1": 8
+    }
+   ],
+   "start": {
+    "x": 2,
+    "y": 3
+   },
+   "goal": {
+    "x": 2,
+    "y": 8
+   },
+   "switches": [],
+   "gates": [],
+   "holes": [],
+   "shutters": []
+  },
+  {
+   "n": 2,
+   "title": "Free the Puppy",
+   "objective": "Reach the pocket to open the puppy's playpen gate.",
+   "tip": "If the ball rolls into a dead end, turn back to the fork and try the other way.",
+   "carve": [
+    {
+     "x0": 2,
+     "y0": 2,
+     "x1": 10,
+     "y1": 2
+    },
+    {
+     "x0": 6,
+     "y0": 3,
+     "x1": 6,
+     "y1": 3
+    },
+    {
+     "x0": 10,
+     "y0": 2,
+     "x1": 10,
+     "y1": 5
+    },
+    {
+     "x0": 3,
+     "y0": 5,
+     "x1": 10,
+     "y1": 5
+    },
+    {
+     "x0": 8,
+     "y0": 6,
+     "x1": 8,
+     "y1": 6
+    },
+    {
+     "x0": 3,
+     "y0": 5,
+     "x1": 3,
+     "y1": 8
+    },
+    {
+     "x0": 3,
+     "y0": 8,
+     "x1": 9,
+     "y1": 8
+    }
+   ],
+   "start": {
+    "x": 2,
+    "y": 2
+   },
+   "goal": {
+    "x": 9,
+    "y": 8
+   },
+   "switches": [],
+   "gates": [],
+   "holes": [],
+   "shutters": []
+  },
+  {
+   "n": 3,
+   "title": "Lower Teddy's Lift",
+   "objective": "Roll over switches 1 and 2 in order, then reach the pocket to lower Teddy.",
+   "tip": "Roll over switch 1, go back to the fork, then find switch 2. Then head for the pocket!",
+   "carve": [
+    {
+     "x0": 2,
+     "y0": 2,
+     "x1": 10,
+     "y1": 2
+    },
+    {
+     "x0": 10,
+     "y0": 3,
+     "x1": 10,
+     "y1": 4
+    },
+    {
+     "x0": 2,
+     "y0": 3,
+     "x1": 2,
+     "y1": 6
+    },
+    {
+     "x0": 2,
+     "y0": 6,
+     "x1": 10,
+     "y1": 6
+    },
+    {
+     "x0": 10,
+     "y0": 7,
+     "x1": 10,
+     "y1": 9
+    },
+    {
+     "x0": 4,
+     "y0": 9,
+     "x1": 10,
+     "y1": 9
+    }
+   ],
+   "start": {
+    "x": 2,
+    "y": 2
+   },
+   "goal": {
+    "x": 4,
+    "y": 9
+   },
+   "switches": [
+    {
+     "number": 1,
+     "x": 10,
+     "y": 4,
+     "gate": 0,
+     "shutter": -1
+    },
+    {
+     "number": 2,
+     "x": 10,
+     "y": 6,
+     "gate": 1,
+     "shutter": -1
+    }
+   ],
+   "gates": [
+    {
+     "x": 2,
+     "y": 3
+    },
+    {
+     "x": 10,
+     "y": 7
+    }
+   ],
+   "holes": [],
+   "shutters": []
+  },
+  {
+   "n": 4,
+   "title": "Launch the Toy Boat",
+   "objective": "Reach the pocket to lower the duck's toy boat into the pool.",
+   "tip": "Take the long safe way round, or tilt gently past the holes on the short way.",
+   "carve": [
+    {
+     "x0": 2,
+     "y0": 2,
+     "x1": 10,
+     "y1": 2
+    },
+    {
+     "x0": 2,
+     "y0": 2,
+     "x1": 3,
+     "y1": 7
+    },
+    {
+     "x0": 2,
+     "y0": 6,
+     "x1": 6,
+     "y1": 7
+    },
+    {
+     "x0": 10,
+     "y0": 2,
+     "x1": 10,
+     "y1": 9
+    },
+    {
+     "x0": 6,
+     "y0": 9,
+     "x1": 10,
+     "y1": 9
+    },
+    {
+     "x0": 6,
+     "y0": 8,
+     "x1": 6,
+     "y1": 9
+    }
+   ],
+   "start": {
+    "x": 5,
+    "y": 2
+   },
+   "goal": {
+    "x": 6,
+    "y": 7
+   },
+   "switches": [],
+   "gates": [],
+   "holes": [
+    {
+     "x": 2,
+     "y": 4
+    },
+    {
+     "x": 3,
+     "y": 6
+    }
+   ],
+   "shutters": []
+  },
+  {
+   "n": 5,
+   "title": "Open the Final Rescue Exit",
+   "objective": "Complete the switch sequence, pass the shutter and reach the pocket to open the exit.",
+   "tip": "Switch 1, then switch 2. Wait for the shutter to open, then roll through.",
+   "carve": [
+    {
+     "x0": 2,
+     "y0": 2,
+     "x1": 10,
+     "y1": 2
+    },
+    {
+     "x0": 10,
+     "y0": 3,
+     "x1": 10,
+     "y1": 4
+    },
+    {
+     "x0": 2,
+     "y0": 3,
+     "x1": 2,
+     "y1": 6
+    },
+    {
+     "x0": 2,
+     "y0": 6,
+     "x1": 8,
+     "y1": 6
+    },
+    {
+     "x0": 8,
+     "y0": 7,
+     "x1": 8,
+     "y1": 9
+    },
+    {
+     "x0": 9,
+     "y0": 7,
+     "x1": 9,
+     "y1": 7
+    },
+    {
+     "x0": 4,
+     "y0": 9,
+     "x1": 8,
+     "y1": 10
+    }
+   ],
+   "start": {
+    "x": 2,
+    "y": 2
+   },
+   "goal": {
+    "x": 4,
+    "y": 10
+   },
+   "switches": [
+    {
+     "number": 1,
+     "x": 10,
+     "y": 4,
+     "gate": 0,
+     "shutter": -1
+    },
+    {
+     "number": 2,
+     "x": 8,
+     "y": 6,
+     "gate": 1,
+     "shutter": 0
+    }
+   ],
+   "gates": [
+    {
+     "x": 2,
+     "y": 3
+    },
+    {
+     "x": 8,
+     "y": 7
+    }
+   ],
+   "holes": [
+    {
+     "x": 6,
+     "y": 10
+    }
+   ],
+   "shutters": [
+    {
+     "x": 8,
+     "y": 8,
+     "open": 4.5,
+     "closed": 3.0
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Wake the Kitten",
+   "objective": "Roll over switches 1, 2 and 3 in order, then reach the pocket to lift the cage.",
+   "tip": "Follow the spiral inwards. Each switch opens the gate ahead.",
+   "carve": [
+    {
+     "x0": 2,
+     "y0": 2,
+     "x1": 10,
+     "y1": 2
+    },
+    {
+     "x0": 10,
+     "y0": 3,
+     "x1": 10,
+     "y1": 10
+    },
+    {
+     "x0": 2,
+     "y0": 10,
+     "x1": 10,
+     "y1": 10
+    },
+    {
+     "x0": 2,
+     "y0": 4,
+     "x1": 2,
+     "y1": 9
+    },
+    {
+     "x0": 2,
+     "y0": 4,
+     "x1": 8,
+     "y1": 4
+    },
+    {
+     "x0": 8,
+     "y0": 5,
+     "x1": 8,
+     "y1": 8
+    },
+    {
+     "x0": 4,
+     "y0": 8,
+     "x1": 8,
+     "y1": 8
+    }
+   ],
+   "start": {
+    "x": 4,
+    "y": 2
+   },
+   "goal": {
+    "x": 4,
+    "y": 8
+   },
+   "switches": [
+    {
+     "number": 1,
+     "x": 2,
+     "y": 2,
+     "gate": 0,
+     "shutter": -1
+    },
+    {
+     "number": 2,
+     "x": 2,
+     "y": 10,
+     "gate": 1,
+     "shutter": -1
+    },
+    {
+     "number": 3,
+     "x": 8,
+     "y": 4,
+     "gate": 2,
+     "shutter": -1
+    }
+   ],
+   "gates": [
+    {
+     "x": 10,
+     "y": 5
+    },
+    {
+     "x": 2,
+     "y": 7
+    },
+    {
+     "x": 8,
+     "y": 6
+    }
+   ],
+   "holes": [],
+   "shutters": []
+  },
+  {
+   "n": 7,
+   "title": "Garden Gate Hop",
+   "objective": "Open the gate with the switch, then reach the pocket without falling in a hole.",
+   "tip": "Holes are on the lower rows. Keep the ball on the top row until the end!",
+   "carve": [
+    {
+     "x0": 2,
+     "y0": 2,
+     "x1": 10,
+     "y1": 2
+    },
+    {
+     "x0": 10,
+     "y0": 3,
+     "x1": 10,
+     "y1": 6
+    },
+    {
+     "x0": 4,
+     "y0": 6,
+     "x1": 9,
+     "y1": 8
+    }
+   ],
+   "start": {
+    "x": 4,
+    "y": 2
+   },
+   "goal": {
+    "x": 4,
+    "y": 8
+   },
+   "switches": [
+    {
+     "number": 1,
+     "x": 2,
+     "y": 2,
+     "gate": 0,
+     "shutter": -1
+    }
+   ],
+   "gates": [
+    {
+     "x": 10,
+     "y": 4
+    }
+   ],
+   "holes": [
+    {
+     "x": 8,
+     "y": 7
+    },
+    {
+     "x": 7,
+     "y": 7
+    },
+    {
+     "x": 5,
+     "y": 8
+    }
+   ],
+   "shutters": []
+  },
+  {
+   "n": 8,
+   "title": "Shutter Dash",
+   "objective": "Roll over both switches, pass both shutters and reach the pocket.",
+   "tip": "Use the little nooks to wait. Cross when the shutter is open.",
+   "carve": [
+    {
+     "x0": 2,
+     "y0": 2,
+     "x1": 10,
+     "y1": 2
+    },
+    {
+     "x0": 10,
+     "y0": 3,
+     "x1": 10,
+     "y1": 6
+    },
+    {
+     "x0": 9,
+     "y0": 4,
+     "x1": 9,
+     "y1": 4
+    },
+    {
+     "x0": 4,
+     "y0": 6,
+     "x1": 10,
+     "y1": 6
+    },
+    {
+     "x0": 4,
+     "y0": 7,
+     "x1": 4,
+     "y1": 10
+    },
+    {
+     "x0": 5,
+     "y0": 8,
+     "x1": 5,
+     "y1": 8
+    },
+    {
+     "x0": 4,
+     "y0": 10,
+     "x1": 8,
+     "y1": 10
+    }
+   ],
+   "start": {
+    "x": 2,
+    "y": 2
+   },
+   "goal": {
+    "x": 8,
+    "y": 10
+   },
+   "switches": [
+    {
+     "number": 1,
+     "x": 10,
+     "y": 2,
+     "gate": 0,
+     "shutter": 0
+    },
+    {
+     "number": 2,
+     "x": 4,
+     "y": 6,
+     "gate": 1,
+     "shutter": 1
+    }
+   ],
+   "gates": [
+    {
+     "x": 10,
+     "y": 3
+    },
+    {
+     "x": 4,
+     "y": 7
+    }
+   ],
+   "holes": [],
+   "shutters": [
+    {
+     "x": 10,
+     "y": 5,
+     "open": 4,
+     "closed": 3.5
+    },
+    {
+     "x": 4,
+     "y": 9,
+     "open": 3.5,
+     "closed": 4
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Bear's Boat Bridge",
+   "objective": "Open both gates, pass the shutter and cross the room of holes to the pocket.",
+   "tip": "In the last room, stay on the top row, then drop down at the very end.",
+   "carve": [
+    {
+     "x0": 2,
+     "y0": 2,
+     "x1": 10,
+     "y1": 2
+    },
+    {
+     "x0": 10,
+     "y0": 3,
+     "x1": 10,
+     "y1": 6
+    },
+    {
+     "x0": 3,
+     "y0": 6,
+     "x1": 10,
+     "y1": 6
+    },
+    {
+     "x0": 3,
+     "y0": 7,
+     "x1": 3,
+     "y1": 8
+    },
+    {
+     "x0": 4,
+     "y0": 8,
+     "x1": 8,
+     "y1": 10
+    }
+   ],
+   "start": {
+    "x": 4,
+    "y": 2
+   },
+   "goal": {
+    "x": 8,
+    "y": 10
+   },
+   "switches": [
+    {
+     "number": 1,
+     "x": 10,
+     "y": 2,
+     "gate": 0,
+     "shutter": 0
+    },
+    {
+     "number": 2,
+     "x": 3,
+     "y": 6,
+     "gate": 1,
+     "shutter": -1
+    }
+   ],
+   "gates": [
+    {
+     "x": 10,
+     "y": 4
+    },
+    {
+     "x": 3,
+     "y": 7
+    }
+   ],
+   "holes": [
+    {
+     "x": 5,
+     "y": 9
+    },
+    {
+     "x": 6,
+     "y": 10
+    },
+    {
+     "x": 4,
+     "y": 10
+    }
+   ],
+   "shutters": [
+    {
+     "x": 6,
+     "y": 6,
+     "open": 4,
+     "closed": 3
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "The Grand Rescue",
+   "objective": "Switches 1, 2 and 3 in order, past the shutter, over the holes and into the pocket.",
+   "tip": "Spiral in, wait for the shutter, and keep to the top row at the end.",
+   "carve": [
+    {
+     "x0": 2,
+     "y0": 2,
+     "x1": 10,
+     "y1": 2
+    },
+    {
+     "x0": 10,
+     "y0": 3,
+     "x1": 10,
+     "y1": 10
+    },
+    {
+     "x0": 2,
+     "y0": 10,
+     "x1": 10,
+     "y1": 10
+    },
+    {
+     "x0": 2,
+     "y0": 4,
+     "x1": 2,
+     "y1": 9
+    },
+    {
+     "x0": 2,
+     "y0": 4,
+     "x1": 8,
+     "y1": 4
+    },
+    {
+     "x0": 8,
+     "y0": 5,
+     "x1": 8,
+     "y1": 7
+    },
+    {
+     "x0": 4,
+     "y0": 7,
+     "x1": 7,
+     "y1": 8
+    }
+   ],
+   "start": {
+    "x": 4,
+    "y": 2
+   },
+   "goal": {
+    "x": 4,
+    "y": 8
+   },
+   "switches": [
+    {
+     "number": 1,
+     "x": 2,
+     "y": 2,
+     "gate": 0,
+     "shutter": 0
+    },
+    {
+     "number": 2,
+     "x": 2,
+     "y": 10,
+     "gate": 1,
+     "shutter": -1
+    },
+    {
+     "number": 3,
+     "x": 8,
+     "y": 4,
+     "gate": 2,
+     "shutter": -1
+    }
+   ],
+   "gates": [
+    {
+     "x": 10,
+     "y": 5
+    },
+    {
+     "x": 2,
+     "y": 7
+    },
+    {
+     "x": 8,
+     "y": 5
+    }
+   ],
+   "holes": [
+    {
+     "x": 7,
+     "y": 8
+    },
+    {
+     "x": 5,
+     "y": 8
+    }
+   ],
+   "shutters": [
+    {
+     "x": 6,
+     "y": 10,
+     "open": 4,
+     "closed": 3
+    }
+   ]
+  }
+ ]
+}

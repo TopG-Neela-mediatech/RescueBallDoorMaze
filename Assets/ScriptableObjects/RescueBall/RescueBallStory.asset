@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc466f932e1365446b2a41087e8c80c9, type: 3}
+  m_Name: RescueBallStory
+  m_EditorClassIdentifier: 
+  slides:
+  - backgroundSprite: {fileID: 21300000, guid: e0ddde8c3d2c1334f808ef9b8079740c, type: 3}
+    foregroundSprite: {fileID: 21300000, guid: d19a79cbd2571884b87f691bb6877ad6, type: 3}
+    captionText: Oh no! Our robot friend is stuck behind the door! Let's help!
+    displayDuration: 4.5
+    transitionIn: 0
+    transitionOut: 1
+    narrationClip: {fileID: 0}
+    slideEnterSFX: {fileID: 0}
+  - backgroundSprite: {fileID: 21300000, guid: e0ddde8c3d2c1334f808ef9b8079740c, type: 3}
+    foregroundSprite: {fileID: 21300000, guid: 0caa40a80c843b9449d95076647855af, type: 3}
+    captionText: Roll the red ball into the green pocket, and the door will open!
+    displayDuration: 4.5
+    transitionIn: 0
+    transitionOut: 1
+    narrationClip: {fileID: 0}
+    slideEnterSFX: {fileID: 0}
+  - backgroundSprite: {fileID: 21300000, guid: e0ddde8c3d2c1334f808ef9b8079740c, type: 3}
+    foregroundSprite: {fileID: 21300000, guid: 727d94f6446bb3c4985c74b48614f5f1, type: 3}
+    captionText: Hold a blue button to turn the maze. The ball always rolls down!
+    displayDuration: 4.5
+    transitionIn: 0
+    transitionOut: 1
+    narrationClip: {fileID: 0}
+    slideEnterSFX: {fileID: 0}
+  isSkippable: 1
+  storyBGM: {fileID: 0}
+  bgmVolume: 0.7

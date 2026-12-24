@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad8f307326772594a9cb10c4ae836bde, type: 3}
+  m_Name: Level5
+  m_EditorClassIdentifier: 
+  title: Open the Final Rescue Exit
+  objective: Complete the switch sequence, pass the shutter and reach the pocket
+    to open the exit.
+  tip: Switch 1, then switch 2. Wait for the shutter to open, then roll through.
+  rescue: 4
+  friend: robot
+  board: {fileID: 21300000, guid: f89550febfc4e6c46bce9ed012a01087, type: 3}
+  carve:
+  - x0: 2
+    y0: 2
+    x1: 10
+    y1: 2
+  - x0: 10
+    y0: 3
+    x1: 10
+    y1: 4
+  - x0: 2
+    y0: 3
+    x1: 2
+    y1: 6
+  - x0: 2
+    y0: 6
+    x1: 8
+    y1: 6
+  - x0: 8
+    y0: 7
+    x1: 8
+    y1: 9
+  - x0: 9
+    y0: 7
+    x1: 9
+    y1: 7
+  - x0: 4
+    y0: 9
+    x1: 8
+    y1: 10
+  start:
+    x: 2
+    y: 2
+  goal:
+    x: 4
+    y: 10
+  switches:
+  - number: 1
+    x: 10
+    y: 4
+    gate: 0
+    shutter: -1
+  - number: 2
+    x: 8
+    y: 6
+    gate: 1
+    shutter: 0
+  gates:
+  - x: 2
+    y: 3
+  - x: 8
+    y: 7
+  holes:
+  - x: 6
+    y: 10
+  shutters:
+  - x: 8
+    y: 8
+    open: 4.5
+    closed: 3

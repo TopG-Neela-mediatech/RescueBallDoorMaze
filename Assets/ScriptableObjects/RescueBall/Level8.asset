@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad8f307326772594a9cb10c4ae836bde, type: 3}
+  m_Name: Level8
+  m_EditorClassIdentifier: 
+  title: Shutter Dash
+  objective: Roll over both switches, pass both shutters and reach the pocket.
+  tip: Use the little nooks to wait. Cross when the shutter is open.
+  rescue: 2
+  friend: otter baby 1
+  board: {fileID: 21300000, guid: ef3723be816d0ea4d93c0e389c357285, type: 3}
+  carve:
+  - x0: 2
+    y0: 2
+    x1: 10
+    y1: 2
+  - x0: 10
+    y0: 3
+    x1: 10
+    y1: 6
+  - x0: 9
+    y0: 4
+    x1: 9
+    y1: 4
+  - x0: 4
+    y0: 6
+    x1: 10
+    y1: 6
+  - x0: 4
+    y0: 7
+    x1: 4
+    y1: 10
+  - x0: 5
+    y0: 8
+    x1: 5
+    y1: 8
+  - x0: 4
+    y0: 10
+    x1: 8
+    y1: 10
+  start:
+    x: 2
+    y: 2
+  goal:
+    x: 8
+    y: 10
+  switches:
+  - number: 1
+    x: 10
+    y: 2
+    gate: 0
+    shutter: 0
+  - number: 2
+    x: 4
+    y: 6
+    gate: 1
+    shutter: 1
+  gates:
+  - x: 10
+    y: 3
+  - x: 4
+    y: 7
+  holes: []
+  shutters:
+  - x: 10
+    y: 5
+    open: 4
+    closed: 3.5
+  - x: 4
+    y: 9
+    open: 3.5
+    closed: 4

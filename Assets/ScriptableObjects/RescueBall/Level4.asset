@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad8f307326772594a9cb10c4ae836bde, type: 3}
+  m_Name: Level4
+  m_EditorClassIdentifier: 
+  title: Launch the Toy Boat
+  objective: Reach the pocket to lower the duck's toy boat into the pool.
+  tip: Take the long safe way round, or tilt gently past the holes on the short way.
+  rescue: 3
+  friend: duck
+  board: {fileID: 21300000, guid: a0dedeca91e7e0847aaf1ff82c5d5467, type: 3}
+  carve:
+  - x0: 2
+    y0: 2
+    x1: 10
+    y1: 2
+  - x0: 2
+    y0: 2
+    x1: 3
+    y1: 7
+  - x0: 2
+    y0: 6
+    x1: 6
+    y1: 7
+  - x0: 10
+    y0: 2
+    x1: 10
+    y1: 9
+  - x0: 6
+    y0: 9
+    x1: 10
+    y1: 9
+  - x0: 6
+    y0: 8
+    x1: 6
+    y1: 9
+  start:
+    x: 5
+    y: 2
+  goal:
+    x: 6
+    y: 7
+  switches: []
+  gates: []
+  holes:
+  - x: 2
+    y: 4
+  - x: 3
+    y: 6
+  shutters: []

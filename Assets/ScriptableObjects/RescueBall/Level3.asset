@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad8f307326772594a9cb10c4ae836bde, type: 3}
+  m_Name: Level3
+  m_EditorClassIdentifier: 
+  title: Lower Teddy's Lift
+  objective: Roll over switches 1 and 2 in order, then reach the pocket to lower
+    Teddy.
+  tip: Roll over switch 1, go back to the fork, then find switch 2. Then head for
+    the pocket!
+  rescue: 2
+  friend: teddy
+  board: {fileID: 21300000, guid: d5627574450316541b85e484d7753fa4, type: 3}
+  carve:
+  - x0: 2
+    y0: 2
+    x1: 10
+    y1: 2
+  - x0: 10
+    y0: 3
+    x1: 10
+    y1: 4
+  - x0: 2
+    y0: 3
+    x1: 2
+    y1: 6
+  - x0: 2
+    y0: 6
+    x1: 10
+    y1: 6
+  - x0: 10
+    y0: 7
+    x1: 10
+    y1: 9
+  - x0: 4
+    y0: 9
+    x1: 10
+    y1: 9
+  start:
+    x: 2
+    y: 2
+  goal:
+    x: 4
+    y: 9
+  switches:
+  - number: 1
+    x: 10
+    y: 4
+    gate: 0
+    shutter: -1
+  - number: 2
+    x: 10
+    y: 6
+    gate: 1
+    shutter: -1
+  gates:
+  - x: 2
+    y: 3
+  - x: 10
+    y: 7
+  holes: []
+  shutters: []

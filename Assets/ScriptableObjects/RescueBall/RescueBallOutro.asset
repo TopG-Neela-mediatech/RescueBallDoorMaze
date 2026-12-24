@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc466f932e1365446b2a41087e8c80c9, type: 3}
+  m_Name: RescueBallOutro
+  m_EditorClassIdentifier: 
+  slides:
+  - backgroundSprite: {fileID: 21300000, guid: e0ddde8c3d2c1334f808ef9b8079740c, type: 3}
+    foregroundSprite: {fileID: 21300000, guid: a351367a847a3e24290efe0aff88377e, type: 3}
+    captionText: Hooray! All our friends are free! You are a Rescue Ball Champion!
+    displayDuration: 4.5
+    transitionIn: 0
+    transitionOut: 1
+    narrationClip: {fileID: 0}
+    slideEnterSFX: {fileID: 0}
+  isSkippable: 1
+  storyBGM: {fileID: 0}
+  bgmVolume: 0.7
