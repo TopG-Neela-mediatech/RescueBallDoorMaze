@@ -184,7 +184,7 @@
    "n": 4,
    "title": "Launch the Toy Boat",
    "objective": "Reach the pocket to lower the duck's toy boat into the pool.",
-   "tip": "Take the long safe way round, or tilt gently past the holes on the short way.",
+   "tip": "Both ways lead to the pocket. Turn gently past the holes on the short way!",
    "carve": [
     {
      "x0": 2,
@@ -235,11 +235,11 @@
    "gates": [],
    "holes": [
     {
-     "x": 2,
+     "x": 3,
      "y": 4
     },
     {
-     "x": 3,
+     "x": 5,
      "y": 6
     }
    ],
@@ -331,7 +331,7 @@
    "holes": [
     {
      "x": 6,
-     "y": 10
+     "y": 9
     }
    ],
    "shutters": [
@@ -444,7 +444,7 @@
    "n": 7,
    "title": "Garden Gate Hop",
    "objective": "Open the gate with the switch, then reach the pocket without falling in a hole.",
-   "tip": "Holes are on the lower rows. Keep the ball on the top row until the end!",
+   "tip": "Let the ball drop to the bottom row, then roll along it. The holes are higher up!",
    "carve": [
     {
      "x0": 2,
@@ -490,16 +490,16 @@
    ],
    "holes": [
     {
-     "x": 8,
-     "y": 7
+     "x": 4,
+     "y": 6
     },
     {
      "x": 7,
-     "y": 7
+     "y": 6
     },
     {
-     "x": 5,
-     "y": 8
+     "x": 6,
+     "y": 7
     }
    ],
    "shutters": []
@@ -607,7 +607,7 @@
    "n": 9,
    "title": "Bear's Boat Bridge",
    "objective": "Open both gates, pass the shutter and cross the room of holes to the pocket.",
-   "tip": "In the last room, stay on the top row, then drop down at the very end.",
+   "tip": "In the last room, let the ball drop to the bottom row, then roll to the pocket.",
    "carve": [
     {
      "x0": 2,
@@ -677,15 +677,15 @@
    "holes": [
     {
      "x": 5,
-     "y": 9
+     "y": 8
     },
     {
-     "x": 6,
-     "y": 10
+     "x": 7,
+     "y": 8
     },
     {
-     "x": 4,
-     "y": 10
+     "x": 8,
+     "y": 8
     }
    ],
    "shutters": [
@@ -701,7 +701,7 @@
    "n": 10,
    "title": "The Grand Rescue",
    "objective": "Switches 1, 2 and 3 in order, past the shutter, over the holes and into the pocket.",
-   "tip": "Spiral in, wait for the shutter, and keep to the top row at the end.",
+   "tip": "Spiral in, wait for the shutter, and keep to the bottom row at the end.",
    "carve": [
     {
      "x0": 2,
@@ -793,12 +793,12 @@
    ],
    "holes": [
     {
-     "x": 7,
-     "y": 8
+     "x": 4,
+     "y": 7
     },
     {
-     "x": 5,
-     "y": 8
+     "x": 6,
+     "y": 7
     }
    ],
    "shutters": [

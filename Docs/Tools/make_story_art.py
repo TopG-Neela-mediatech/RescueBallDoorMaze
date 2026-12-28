@@ -48,8 +48,9 @@ L, Rr = img("btn_left", 190), img("btn_right", 190); put(c, L, 230, 860); put(c,
 h = img("TutorialHand", 270, folder=NEW); c.alpha_composite(h, (W - 300, 690)); save(c, "story_3")
 
 c = room(False); put(c, img("card_exit").resize((1, 1)), 0, 1)
-for n, hh, x, y in (("robot_happy", 430, 808, 760), ("bear baby 1", 280, 330, 700), ("otter baby 1", 230, 1290, 700), ("Goat lamb", 290, 1090, 740), ("Fox pup", 290, 540, 745)):
-    shadow(c, x, y, hh * .8); put(c, img(n, hh), x, y)
-for n, hh, x, y in (("teddy", 230, 420, 885), ("puppy", 220, 1200, 885), ("duck", 180, 810, 890)): shadow(c, x, y, hh); put(c, img(n, hh), x, y)
+FR = os.path.join(ROOT, "Docs", "Tools", "friends")   # stills of the animated animals
+for n, hh, x, y, f in (("Bear", 320, 270, 735, FR), ("robot_happy", 430, 800, 760, R), ("Otter", 240, 1330, 725, FR), ("Rabbit", 330, 1085, 760, FR), ("Cat", 300, 525, 770, FR),
+                       ("Dog", 270, 1290, 895, FR), ("teddy", 270, 330, 895, R), ("Duck", 230, 810, 895, FR)):
+    shadow(c, x, y, hh * .8); put(c, img(n, hh, folder=f), x, y)
 save(c, "outro_1")
 print("story ->", OUT)

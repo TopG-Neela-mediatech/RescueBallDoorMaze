@@ -72,7 +72,7 @@ MonoBehaviour:
     y: 7
   holes:
   - x: 6
-    y: 10
+    y: 9
   shutters:
   - x: 8
     y: 8

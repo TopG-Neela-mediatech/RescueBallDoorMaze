@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: Launch the Toy Boat
   objective: Reach the pocket to lower the duck's toy boat into the pool.
-  tip: Take the long safe way round, or tilt gently past the holes on the short way.
+  tip: Both ways lead to the pocket. Turn gently past the holes on the short way!
   rescue: 3
-  friend: duck
+  friend: Duck
   board: {fileID: 21300000, guid: a0dedeca91e7e0847aaf1ff82c5d5467, type: 3}
   carve:
   - x0: 2
@@ -52,8 +52,8 @@ MonoBehaviour:
   switches: []
   gates: []
   holes:
-  - x: 2
-    y: 4
   - x: 3
+    y: 4
+  - x: 5
     y: 6
   shutters: []

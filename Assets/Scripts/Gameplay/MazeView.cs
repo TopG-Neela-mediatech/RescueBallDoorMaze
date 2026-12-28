@@ -118,7 +118,7 @@ namespace tmkoc.balldoormaze
 
             ball = UiKit.Picture("Ball", boardRoot, art.Get("Ball"), Vector2.zero, MazeSim.BallRadius * 2f + 1f).rectTransform;
             trayBall = UiKit.Picture("TrayBall", tray, art.Get("Ball"), Vector2.zero, MazeSim.BallRadius * 2f * boardRoot.localScale.x).rectTransform;
-            trayBall.SetAsFirstSibling();
+            trayBall.SetAsLastSibling();
 
             ghostBoard = UiKit.Picture("GhostBoard", ghostRoot, L.board, Vector2.zero, BoardUnits);
             UiKit.Picture("GhostBall", ghostRoot, art.Get("Ball"), Vector2.zero, MazeSim.BallRadius * 2f);
@@ -188,7 +188,7 @@ namespace tmkoc.balldoormaze
             if (!show) return;
             float u = Mathf.Clamp01((s.fallTime - 0.5f) / 0.4f);
             trayBall.gameObject.SetActive(s.fallTime > 0.5f);
-            UiKit.Place(trayBall, new Vector2(0f, Mathf.Lerp(-90f, -14f, u * u)));
+            UiKit.Place(trayBall, new Vector2(0f, Mathf.Lerp(-90f, -8f, u * u)));
         }
 
         /// <summary>Level intro: pulses a white ring round every hole.</summary>

@@ -14,15 +14,18 @@ out = [dict(n=L["n"], title=L["name"], objective=L["objective"], tip=L["tip"],
             switches=[dict(number=s["n"], x=s["x"], y=s["y"], gate=s.get("gate", -1),
                            shutter=s.get("starts", 0 if s.get("startsShutter") else -1)) for s in L["sw"]],
             gates=L["gates"], holes=[pt(h) for h in L["holes"]], shutters=L.get("shutters") or []) for L in levels]
-# Two mazes of the prototype were too hard for small children (exact timing or exact angles). The smallest change that fixes each one:
-# maze 7: one hole moves by one tile; maze 9: one hole is taken out. Checked with Tools > Rescue Ball > Check Mazes (the "clumsy player").
-HOLE_MOVES = {7: ((6, 7), (7, 7)), 9: ((7, 9), None)}
-def move_holes(levels):
-    for l in levels:
-        if l["n"] in HOLE_MOVES:
-            a, b = HOLE_MOVES[l["n"]]
-            assert dict(x=a[0], y=a[1]) in l["holes"], l["n"]
-            l["holes"] = [dict(x=b[0], y=b[1]) if (h["x"], h["y"]) == a and b else h for h in l["holes"] if b or (h["x"], h["y"]) != a]
-move_holes(out)
+# Five mazes of the prototype had a hole right on the way the ball rolls by itself, so only exact angles (level 5: the board nearly
+# upside down) could win. Their holes moved off that way: the bottom of the last room is clear, a hole only catches a ball when the
+# board is turned too far. Chosen and checked with the five "children" of Tools > Rescue Ball > Check Mazes.
+FAIR_HOLES = {4: [(3, 4), (5, 6)], 5: [(6, 9)], 7: [(4, 6), (7, 6), (6, 7)], 9: [(5, 8), (7, 8), (8, 8)], 10: [(4, 7), (6, 7)]}
+FAIR_TIPS = {4: "Both ways lead to the pocket. Turn gently past the holes on the short way!",
+             7: "Let the ball drop to the bottom row, then roll along it. The holes are higher up!",
+             9: "In the last room, let the ball drop to the bottom row, then roll to the pocket.",
+             10: "Spiral in, wait for the shutter, and keep to the bottom row at the end."}
+for l in out:
+    if l["n"] in FAIR_HOLES:
+        assert len(FAIR_HOLES[l["n"]]) == len(l["holes"]) or l["n"] == 9
+        l["holes"] = [dict(x=x, y=y) for x, y in FAIR_HOLES[l["n"]]]
+    l["tip"] = FAIR_TIPS.get(l["n"], l["tip"])
 json.dump({"levels": out}, open(os.path.join(ROOT, "Docs", "Tools", "levels.json"), "w"), indent=1)
 print(len(out), "levels")

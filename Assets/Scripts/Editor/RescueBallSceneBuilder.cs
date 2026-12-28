@@ -208,13 +208,13 @@ namespace tmkoc.balldoormaze.EditorTools
         }
         [System.Serializable] private class LevelFile { public LevelJson[] levels; }
 
-        // Levels 1-5: the GDD's friends. Levels 6-10 (HTML only): the animals of Bounce To The Rescue, one per level.
+        // Levels 1-5: the GDD's friends. Levels 6-10: the friends of the HTML. All animals are the animated rigs of the server's Asset Library.
         private static readonly (RescueKind kind, string friend, string title)[] Rescues =
         {
-            (RescueKind.Door, "robot", "Open the Workshop Door"), (RescueKind.Pen, "puppy", "Free the Puppy"), (RescueKind.Lift, "teddy", "Lower Teddy's Lift"),
-            (RescueKind.Boat, "duck", "Launch the Toy Boat"), (RescueKind.Exit, "robot", "Open the Final Rescue Exit"),
-            (RescueKind.Cage, "Fox pup", "Free the Baby Fox"), (RescueKind.Pen, "Goat lamb", "Garden Gate Hop"), (RescueKind.Lift, "otter baby 1", "Shutter Dash"),
-            (RescueKind.Boat, "bear baby 1", "Bear's Boat"), (RescueKind.Exit, "robot", "The Grand Rescue"),
+            (RescueKind.Door, "robot", "Open the Workshop Door"), (RescueKind.Pen, "Dog", "Free the Puppy"), (RescueKind.Lift, "teddy", "Lower Teddy's Lift"),
+            (RescueKind.Boat, "Duck", "Launch the Toy Boat"), (RescueKind.Exit, "robot", "Open the Final Rescue Exit"),
+            (RescueKind.Cage, "Cat", "Free the Kitten"), (RescueKind.Pen, "Rabbit", "Garden Gate Hop"), (RescueKind.Lift, "Otter", "Shutter Dash"),
+            (RescueKind.Boat, "Bear", "Bear's Boat"), (RescueKind.Exit, "robot", "The Grand Rescue"),
         };
 
         private static LevelData[] BuildLevels()
@@ -278,7 +278,7 @@ namespace tmkoc.balldoormaze.EditorTools
         {
             public RectTransform playArea, hud, board, ghost, tray, rescue, hand;
             public Image helper; public Button backButton;
-            public MazeCamera camera; public MazeView maze; public RescueView rescueView; public ArtLibrary art;
+            public AnimalStage animals; public MazeCamera camera; public MazeView maze; public RescueView rescueView; public ArtLibrary art;
             public RotateButton left, right; public TapToSkip tap;
             public GameObject goals; public GameObject[] pipRoots; public Image[] pipFills; public Image pocketPip, pocketTick;
             public ConfettiBurst confetti; public HUDController hudController;
@@ -315,12 +315,12 @@ namespace tmkoc.balldoormaze.EditorTools
             r.ghost = Node("Ghost", r.playArea, At(590, 362), Vector2.zero);
             r.ghost.localScale = r.board.localScale;
             r.ghost.gameObject.AddComponent<CanvasGroup>().blocksRaycasts = false;
+            r.ghost.SetSiblingIndex(r.board.GetSiblingIndex());   // it turns out from behind the real board
             r.maze = r.playArea.gameObject.AddComponent<MazeView>();
             r.art = r.playArea.gameObject.AddComponent<ArtLibrary>();
             // the collection tray (only seen when a ball falls), in front of the board
             r.tray.SetAsLastSibling();
-            UiKit.Shape("TrayFront", r.tray, A("ui_rounded"), new Vector2(0, 8), new Vector2(170, 34), new Color32(0x5C, 0x18, 0x92, 255));
-            UiKit.Shape("TrayRim", r.tray, A("ui_rounded"), new Vector2(0, -4), new Vector2(186, 14), new Color32(0x96, 0x36, 0xD4, 255));
+            Img("Picture", r.tray, A("tray"), Vector2.zero, new Vector2(190, 54));
 
             BuildHud(canvas, backButton, r);
 
@@ -385,7 +385,7 @@ namespace tmkoc.balldoormaze.EditorTools
             r.left = Rotate("RotateLeft", r.hud, A("btn_left"), 0f);
             r.right = Rotate("RotateRight", r.hud, A("btn_right"), 1f);
 
-            Image hand = Img("TutorialHand", r.hud, S(NewUI + "TutorialHand.png"), Vector2.zero, new Vector2(180, 180));
+            Image hand = Img("TutorialHand", r.hud, S(NewUI + "TutorialHand.png"), Vector2.zero, new Vector2(250, 250));
             hand.rectTransform.pivot = new Vector2(0.38f, 0.97f);
             r.hand = hand.rectTransform;
         }
@@ -420,6 +420,8 @@ namespace tmkoc.balldoormaze.EditorTools
             r.mission = Add<MazeMissionController>("MazeMissionController");
             r.tutorial = Add<TutorialController>("TutorialController");
             r.soundManager = Add<SoundManager>("SoundManager");
+            r.animals = Add<AnimalStage>("AnimalStage");
+            BuildAnimals(r.animals);
             AudioSource Source(string name, string clip, bool loop, float volume)
             {
                 var a = new GameObject(name).AddComponent<AudioSource>();
@@ -442,6 +444,107 @@ namespace tmkoc.balldoormaze.EditorTools
             }
             so.ApplyModifiedPropertiesWithoutUndo();
         }
+
+        // Still pictures the animated animals took over from (kept for the art scripts).
+        private static readonly string[] NotInGame = { "puppy", "duck", "Fox pup", "Goat lamb", "otter baby 1", "bear baby 1", "Deer fole" };
+
+        // Rig (folder and prefab in AnimatedAnimals) and its Animator states: stuck, calling for help in the intro, just freed, happy.
+        private static readonly (string name, string prefab, string stuck, string call, string freed, string happy)[] AnimalStates =
+        {
+            ("Dog", "Dog_Rig", "DogSadIdle", "DogBark", "DogHop", "DogHappy"),
+            ("Cat", "Cat_Rig", "CatSadIdle", "CatMeow", "CatHop", "CatHappy"),
+            ("Rabbit", "Rabbit", "RabbitSad", "", "RabbitHappy", "RabbitHappy"),
+            ("Duck", "Duck", "DuckIdle", "", "DuckJump", "DuckJump"),
+            ("Otter", "Otter", "OtterIdle", "", "OtterStandUp", "OtterStandUp"),
+            ("Bear", "Bear", "BearIdle", "", "BearRoar", "BearRoar"),
+            ("robot", "Robot_Rig", "Idle", "Sad", "Dance", "Dance"),   // Robot Rescue's robot, see BuildRobot
+        };
+        private const string AnimalFolder = "Assets/ImportedAssets/AnimatedAnimals/";
+
+        private static void BuildAnimals(AnimalStage stage)
+        {
+            stage.transform.position = new Vector3(0f, 1000f, 0f);   // far outside every other camera
+            var cam = new GameObject("StageCamera").AddComponent<Camera>();
+            cam.transform.SetParent(stage.transform, false);
+            cam.transform.localPosition = new Vector3(0f, 0f, -10f);
+            cam.orthographic = true; cam.orthographicSize = 10f; cam.nearClipPlane = 1f; cam.farClipPlane = 30f;
+            cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.clear; cam.depth = -10f;
+            cam.allowHDR = false; cam.allowMSAA = false;
+            cam.gameObject.SetActive(false);
+
+            BuildRobot();
+            const string matPath = AnimalFolder + "AnimalPicture.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            if (mat == null) { mat = new Material(Shader.Find("RescueBall/Premultiplied UI")); AssetDatabase.CreateAsset(mat, matPath); }
+            Bind(stage, ("stageCamera", cam), ("pictureMaterial", mat));
+
+            var so = new SerializedObject(stage);
+            SerializedProperty list = so.FindProperty("animals");
+            list.arraySize = AnimalStates.Length;
+            for (int i = 0; i < AnimalStates.Length; i++)
+            {
+                var a = AnimalStates[i];
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{AnimalFolder}{a.name}/{a.prefab}.prefab");
+                if (prefab == null) { Debug.LogError("Missing animal " + a.prefab); continue; }
+                var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+                go.transform.position = Vector3.zero;
+                Bounds b = default; bool first = true;
+                foreach (SpriteRenderer s in go.GetComponentsInChildren<SpriteRenderer>())
+                {
+                    if (s.sprite == null) continue;
+                    if (first) { b = s.bounds; first = false; } else b.Encapsulate(s.bounds);
+                }
+                Object.DestroyImmediate(go);
+                SerializedProperty e = list.GetArrayElementAtIndex(i);
+                e.FindPropertyRelative("name").stringValue = a.name;
+                e.FindPropertyRelative("prefab").objectReferenceValue = prefab;
+                e.FindPropertyRelative("feet").vector2Value = new Vector2(b.center.x, b.min.y);
+                e.FindPropertyRelative("size").vector2Value = b.size;
+                e.FindPropertyRelative("stuck").stringValue = a.stuck;
+                e.FindPropertyRelative("call").stringValue = a.call;
+                e.FindPropertyRelative("freed").stringValue = a.freed;
+                e.FindPropertyRelative("happy").stringValue = a.happy;
+                bool robot = a.name == "robot";
+                e.FindPropertyRelative("sadFace").objectReferenceValue = robot ? AssetDatabase.LoadAssetAtPath<Sprite>(AnimalFolder + "robot/Worried.png") : null;
+                e.FindPropertyRelative("happyFace").objectReferenceValue = robot ? AssetDatabase.LoadAssetAtPath<Sprite>(AnimalFolder + "robot/Normal.png") : null;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // The robot of Robot Rescue: the yellow set of the Train The Robo rig, with a worried / smiling face on its screen.
+        private static void BuildRobot()
+        {
+            const string folder = AnimalFolder + "robot/";
+            var bot = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(folder + "TrainTheRobo.prefab"));
+            PrefabUtility.UnpackPrefabInstance(bot, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            bot.name = "Robot_Rig";
+            bot.transform.position = Vector3.zero;
+            var red = new List<GameObject>();
+            foreach (Transform t in bot.transform)
+                if (t.GetComponent<SpriteRenderer>() != null) { if (t.name.EndsWith("_1")) t.gameObject.SetActive(true); else red.Add(t.gameObject); }
+            foreach (GameObject g in red) Object.DestroyImmediate(g);
+            // AnimalStage picks the states itself. The controller's triggers are on from the start: left in, all four moves fire by themselves.
+            var controller = AssetDatabase.LoadAssetAtPath<UnityEditor.Animations.AnimatorController>(folder + "RobotRescueBot.controller");
+            var machine = controller.layers[0].stateMachine;
+            foreach (var t in machine.anyStateTransitions) machine.RemoveAnyStateTransition(t);
+            EditorUtility.SetDirty(controller);
+            AssetDatabase.SaveAssets();
+            bot.GetComponent<Animator>().runtimeAnimatorController = controller;
+            Transform faceBone = bot.transform.Find("Base_Bone/Body_Bone/Face_Bone");
+            Transform old = faceBone.Find("Face");
+            if (old != null) Object.DestroyImmediate(old.gameObject);
+            var screen = bot.transform.Find("Screen_1").GetComponent<SpriteRenderer>();
+            var sr = new GameObject("Face").AddComponent<SpriteRenderer>();
+            sr.transform.SetParent(faceBone, false);
+            sr.transform.position = new Vector3(.06f, 15.91f, 0f);   // the middle of the screen in the rest pose
+            sr.transform.rotation = Quaternion.identity;
+            sr.transform.localScale = Vector3.one * .9f;
+            sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(folder + "Worried.png");
+            sr.sortingLayerID = screen.sortingLayerID; sr.sortingOrder = screen.sortingOrder + 1;
+            PrefabUtility.SaveAsPrefabAsset(bot, folder + "Robot_Rig.prefab");
+            Object.DestroyImmediate(bot);
+        }
+
         private static AudioClip Clip(string file)
         {
             var c = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/ImportedAssets/00Sounds/" + file);
@@ -559,7 +662,7 @@ namespace tmkoc.balldoormaze.EditorTools
             foreach (string f in System.IO.Directory.GetFiles(Art, "*.png"))
             {
                 string n = System.IO.Path.GetFileNameWithoutExtension(f);
-                if (n != "BG" && !n.StartsWith("board_")) sprites.Add(A(n));
+                if (n != "BG" && !n.StartsWith("board_") && System.Array.IndexOf(NotInGame, n) < 0) sprites.Add(A(n));
             }
             BindArray(r.art, "sprites", sprites.ToArray());
 
@@ -576,7 +679,7 @@ namespace tmkoc.balldoormaze.EditorTools
             hso.ApplyModifiedPropertiesWithoutUndo();
 
             Bind(r.maze, ("boardRoot", r.board), ("ghostRoot", r.ghost), ("tray", r.tray), ("art", r.art), ("font", font));
-            Bind(r.rescueView, ("root", r.rescue), ("helper", r.helper), ("art", r.art));
+            Bind(r.rescueView, ("root", r.rescue), ("helper", r.helper), ("art", r.art), ("animals", r.animals));
             Bind(r.camera, ("playArea", r.playArea));
             Bind(r.tap, ("mission", r.mission));
             Bind(r.mission, ("maze", r.maze), ("rescue", r.rescueView), ("hud", r.hudController), ("confetti", r.confetti), ("tutorial", r.tutorial),

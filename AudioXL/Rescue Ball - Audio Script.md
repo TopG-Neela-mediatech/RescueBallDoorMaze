@@ -85,10 +85,10 @@ Voice direction: a warm, cheerful big-sister / big-brother narrator for ages 3-6
 | `levelintro3` | "Oh no, Teddy is stuck up on the lift! Roll the ball over button one, then button two, then into the green pocket!" | Encouraging |
 | `levelintro4` | "Oh no, the little duck's boat is stuck! Roll the ball past the dark holes and into the green pocket to help it float!" | Encouraging |
 | `levelintro5` | "Oh no, the big exit door is locked! Roll the ball over the buttons, past the sliding door, and into the green pocket!" | Encouraging |
-| `levelintro6` | "Oh no, the baby fox is stuck in a cage! Roll the ball over one, two and three, then into the green pocket!" | Encouraging |
-| `levelintro7` | "Oh no, the baby goat is stuck in the pen! Roll the ball over the button, past the holes, and into the green pocket!" | Encouraging |
-| `levelintro8` | "Oh no, the baby otter is stuck up on the lift! Roll the ball past the sliding doors and into the green pocket!" | Encouraging |
-| `levelintro9` | "Oh no, the baby bear's boat is stuck! Roll the ball over the buttons, past the holes, and into the green pocket!" | Encouraging |
+| `levelintro6` | "Oh no, the little kitten is stuck in a cage! Roll the ball over one, two and three, then into the green pocket!" | Encouraging |
+| `levelintro7` | "Oh no, the little bunny is stuck in the pen! Roll the ball over the button, past the holes, and into the green pocket!" | Encouraging |
+| `levelintro8` | "Oh no, our otter friend is stuck up on the lift! Roll the ball past the sliding doors and into the green pocket!" | Encouraging |
+| `levelintro9` | "Oh no, our bear friend's boat is stuck! Roll the ball over the buttons, past the holes, and into the green pocket!" | Encouraging |
 | `levelintro10` | "Oh no, the last door is locked! Roll the ball over one, two and three, then into the green pocket to open it!" | Encouraging |
 
 ### Ball fell into a hole (it drops into the tray, then a new try starts) - one picked at random, never within 8 s

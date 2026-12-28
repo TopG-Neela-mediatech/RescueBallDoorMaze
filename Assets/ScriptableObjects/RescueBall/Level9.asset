@@ -15,9 +15,9 @@ MonoBehaviour:
   title: Bear's Boat
   objective: Open both gates, pass the shutter and cross the room of holes to the
     pocket.
-  tip: In the last room, stay on the top row, then drop down at the very end.
+  tip: In the last room, let the ball drop to the bottom row, then roll to the pocket.
   rescue: 3
-  friend: bear baby 1
+  friend: Bear
   board: {fileID: 21300000, guid: 5cb0c84d712684245a148d5199ccb9f1, type: 3}
   carve:
   - x0: 2
@@ -64,11 +64,11 @@ MonoBehaviour:
     y: 7
   holes:
   - x: 5
-    y: 9
-  - x: 6
-    y: 10
-  - x: 4
-    y: 10
+    y: 8
+  - x: 7
+    y: 8
+  - x: 8
+    y: 8
   shutters:
   - x: 6
     y: 6

@@ -17,7 +17,7 @@ MonoBehaviour:
   tip: If the ball rolls into a dead end, turn back to the fork and try the other
     way.
   rescue: 1
-  friend: puppy
+  friend: Dog
   board: {fileID: 21300000, guid: 9b4bfc332a896374d9aa5251f2542eb0, type: 3}
   carve:
   - x0: 2

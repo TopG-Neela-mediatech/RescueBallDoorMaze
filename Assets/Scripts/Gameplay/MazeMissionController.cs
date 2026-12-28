@@ -104,9 +104,11 @@ namespace tmkoc.balldoormaze
             IntroPlaying = true;
             yield return null;   // the canvas has its size
             // 1) who is stuck
+            rescue.CallForHelp(true);
             yield return Move(rescue.FriendFocus, friendZoom, .7f);
             yield return new WaitForSeconds(lookAtFriend - .7f);
             // 2) the green pocket that frees them, 3) the switches (or holes) on the way, 4) the ball
+            rescue.CallForHelp(false);
             yield return Move(At(MazeSim.Centre(Sim.level.goal)), boardZoom, panSeconds);
             maze.PocketClick();
             yield return new WaitForSeconds(lookAtStop);
@@ -131,6 +133,7 @@ namespace tmkoc.balldoormaze
         private void EndIntro()
         {
             introCamera.ResetView();
+            rescue.CallForHelp(false);
             maze.ShowHoleRings(false);
             IntroPlaying = false; active = true; routine = null;
             leftButton.Release(); rightButton.Release();
@@ -162,6 +165,7 @@ namespace tmkoc.balldoormaze
                 if (key != 0) { tutorial.NotifyTouch(); d += key; }
             }
 #endif
+            if (d != 0) tutorial.NotifyTouch();   // a finger that stays on a button is not idle
             return Mathf.Clamp(d, -1, 1);
         }
 
@@ -211,7 +215,7 @@ namespace tmkoc.balldoormaze
                 ShutterSpec sh = Sim.level.shutters[k];
                 if (!open && (State.pos - MazeSim.Centre(sh.x, sh.y)).magnitude < 48f) Snd.PlayShutterWait();
             }
-            if (State.fell && !fallHeard) { Snd.PlaySFX(SoundManager.SfxType.Fall); Snd.PlayFall(); Falls++; }
+            if (State.fell && !fallHeard) { Snd.PlaySFX(SoundManager.SfxType.Fall); Snd.PlayFall(); rescue.HelperSad(); Falls++; }
             fallHeard = State.fell;
         }
         private IEnumerator GateSound(MazeSim.State of)

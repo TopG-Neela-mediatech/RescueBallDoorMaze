@@ -27,8 +27,13 @@ namespace tmkoc.balldoormaze.EditorTools
                 double t = EditorApplication.timeSinceStartup;
                 var sim = new MazeSim(d);
                 List<int> p = Solve(sim, sim.NewState(), 3000);
-                var (falls, turns) = ClumsyPlayer(sim);
-                sb.AppendLine($"  level {n}: clumsy player {falls:0.0} falls, {turns:0.0} turns per win; exact {(p != null ? $"OK in {p.Count} turns: {string.Join(" ", p)}" : "NOT SOLVED")} ({EditorApplication.timeSinceStartup - t:0.0}s)");
+                sb.Append($"  level {n}: ");
+                foreach (var (who, sees, reaction, sloppy, speed, enough) in Children)
+                {
+                    var c = ChildPlayer(sim, sees, 20, reaction, sloppy, 180f, speed, enough);
+                    sb.Append($"{who} {c.falls:0.0} falls {c.seconds:0}s wins {c.won:P0}; ");
+                }
+                sb.AppendLine($"exact {(p != null ? $"OK in {p.Count} turns: {string.Join(" ", p)}" : "NOT SOLVED")} ({EditorApplication.timeSinceStartup - t:0.0}s)");
             }
             return sb.ToString();
         }
@@ -91,27 +96,93 @@ namespace tmkoc.balldoormaze.EditorTools
             return null;
         }
 
-        /// <summary>
-        /// The child test: a clumsy player who stops every turn up to "slop" degrees wrong, then looks again. Returns the falls and turns
-        /// per win (a fall starts the maze again), or -1 when the player gets stuck.
-        /// </summary>
-        public static (float falls, float turns) ClumsyPlayer(MazeSim sim, int slop = 12, int games = 8)
+        /// <summary>The children every maze must be fair to: name, sees the holes, reaction (s), sloppiness (degrees), turning speed, stops this early (degrees).</summary>
+        public static readonly (string who, bool sees, float reaction, float sloppy, float speed, float enough)[] Children =
         {
-            var rnd = new System.Random(7);
-            int falls = 0, turns = 0;
+            ("careful", true, .35f, 14f, 95f, 12f), ("ignores holes", false, .35f, 14f, 95f, 12f), ("very sloppy", false, .5f, 22f, 95f, 12f),
+            ("slow tapper", false, .5f, 14f, 32f, 12f), ("gentle", false, .5f, 10f, 60f, 50f),
+        };
+
+        /// <summary>
+        /// The child test that counts: plays in real time with the two buttons and the game's own turning speed. The child tilts the board
+        /// so that the next bit of the way is downhill, sees everything "reaction" seconds late, stops up to about "sloppy" degrees wrong and
+        /// never plans ahead. seesHoles false = simply heads for the switch or pocket as if there were no holes. A fall starts the maze
+        /// again, as in the game. A low topSpeed is a child who taps the buttons instead of holding them, a high
+        /// "enough" one who stops turning that many degrees early, as soon as the ball rolls. Returns falls and seconds per win, the share of games won inside "patience" seconds, and the slowest win.
+        /// </summary>
+        public static (float falls, float seconds, float won, float worst) ChildPlayer(MazeSim sim, bool seesHoles, int games = 20, float reaction = .35f, float sloppy = 14f, float patience = 180f, float topSpeed = 95f, float enough = 12f, int seed = 5)
+        {
+            const float startSpeed = 28f, speedUp = 260f, look = .15f;   // speeds: MazeMissionController
+            var rnd = new System.Random(seed);
+            float falls = 0, seconds = 0, worst = 0; int won = 0;
             for (int g = 0; g < games; g++)
             {
                 MazeSim.State s = sim.NewState();
-                for (int n = 0; !s.won; n++)
+                var seen = new Queue<(Vector2Int way, float angle)>();
+                Vector2Int aimWay = Vector2Int.zero; float aimError = 0f, speed = 0f, t = 0f, nextLook = 0f; int hold = 0;
+                while (!s.won && t < patience)
                 {
-                    if (n > 60) return (-1f, -1f);
-                    List<int> p = SafeSolve(sim, s, slop) ?? Solve(sim, s, 600);
-                    if (p == null) return (-1f, -1f);
-                    Turn(sim, s, p[0] + rnd.Next(-slop, slop + 1)); turns++;
-                    if (s.fell) { falls++; s = sim.NewState(); }
+                    if (t >= nextLook)
+                    {
+                        nextLook = t + look;
+                        seen.Enqueue((Way(sim, s, seesHoles), s.angle));
+                        if (seen.Count > Mathf.RoundToInt(reaction / look))
+                        {
+                            var (way, angle) = seen.Dequeue();
+                            if (way != aimWay) { aimWay = way; aimError = ((float)(rnd.NextDouble() + rnd.NextDouble()) - 1f) * 2f * sloppy; }
+                            float diff = Mathf.Repeat(Mathf.Atan2(way.x, way.y) + aimError * Mathf.Deg2Rad - angle + Mathf.PI, 2 * Mathf.PI) - Mathf.PI;
+                            hold = way == Vector2Int.zero || Mathf.Abs(diff) < enough * Mathf.Deg2Rad ? 0 : diff > 0 ? 1 : -1;
+                        }
+                    }
+                    speed = hold == 0 ? 0f : Mathf.Min(topSpeed, Mathf.Max(speed, startSpeed) + speedUp * H);
+                    s.angle += hold * speed * Mathf.Deg2Rad * H;
+                    sim.Advance(s, H); t += H;
+                    if (s.fell) { falls++; t += 1.6f; nextLook = t; hold = 0; seen.Clear(); aimWay = Vector2Int.zero; s = sim.NewState(); }
+                }
+                if (s.won) won++;
+                seconds += t; worst = Mathf.Max(worst, t);
+            }
+            return (falls / games, seconds / games, (float)won / games, worst);
+        }
+
+        // The next step of the shortest way to the next switch or the pocket.
+        private static readonly Vector2Int[] Steps = { Vector2Int.right, Vector2Int.left, new Vector2Int(0, 1), new Vector2Int(0, -1) };
+        private static Vector2Int Way(MazeSim sim, MazeSim.State s, bool seesHoles)
+        {
+            const int G = MazeSim.Grid;
+            LevelData L = sim.level;
+            Vector2Int from = MazeSim.TileAt(s.pos), to = new Vector2Int(L.goal.x, L.goal.y);
+            for (int i = 0; i < L.switches.Length; i++) if (s.switchAt[i] < 0f) { to = new Vector2Int(L.switches[i].x, L.switches[i].y); break; }
+            bool Free(Vector2Int c)
+            {
+                if (sim.IsWall(c.x, c.y)) return false;
+                if (seesHoles) foreach (TilePoint h in L.holes) if (h.x == c.x && h.y == c.y) return false;
+                return true;
+            }
+            var dist = new int[G * G];
+            for (int i = 0; i < dist.Length; i++) dist[i] = 999;
+            var q = new Queue<Vector2Int>(); q.Enqueue(to); dist[to.y * G + to.x] = 0;
+            while (q.Count > 0)
+            {
+                Vector2Int c = q.Dequeue();
+                foreach (Vector2Int d in Steps)
+                {
+                    Vector2Int n = c + d;
+                    if (!Free(n) || dist[n.y * G + n.x] < 999) continue;
+                    dist[n.y * G + n.x] = dist[c.y * G + c.x] + 1; q.Enqueue(n);
                 }
             }
-            return ((float)falls / games, (float)turns / games);
+            // several equally short ways: keep rolling the way the board already tips
+            var down = new Vector2(Mathf.Sin(s.angle), Mathf.Cos(s.angle));
+            Vector2Int best = Vector2Int.zero; float bestScore = -9f;
+            foreach (Vector2Int d in Steps)
+            {
+                Vector2Int n = from + d;
+                if (sim.IsWall(n.x, n.y) || dist[n.y * G + n.x] >= dist[from.y * G + from.x]) continue;
+                float score = Vector2.Dot(down, d);
+                if (score > bestScore) { bestScore = score; best = d; }
+            }
+            return best;
         }
 
         /// <summary>

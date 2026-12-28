@@ -6,6 +6,8 @@ using UnityEngine.UI;
 
 namespace tmkoc.balldoormaze
 {
+    // Runs last: with saved progress its Start() begins the level at once, so everyone must already be listening to OnLevelStart.
+    [DefaultExecutionOrder(100)]
     public class LevelManager : MonoBehaviour
     {
         [SerializeField] private Button playSchoolBackButton;

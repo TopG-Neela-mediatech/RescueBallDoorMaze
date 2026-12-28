@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad8f307326772594a9cb10c4ae836bde, type: 3}
   m_Name: Level6
   m_EditorClassIdentifier: 
-  title: Free the Baby Fox
+  title: Free the Kitten
   objective: Roll over switches 1, 2 and 3 in order, then reach the pocket to lift
     the cage.
   tip: Follow the spiral inwards. Each switch opens the gate ahead.
   rescue: 5
-  friend: Fox pup
+  friend: Cat
   board: {fileID: 21300000, guid: 5e51ff423d9e2834d8f202094f1005f0, type: 3}
   carve:
   - x0: 2

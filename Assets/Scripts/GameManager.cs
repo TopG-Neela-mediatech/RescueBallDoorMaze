@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace tmkoc.balldoormaze
 {
+    [DefaultExecutionOrder(-100)]   // Instance is ready before anything else wakes up
     public class GameManager : MonoBehaviour
     {
         [SerializeField] private LevelManager levelManager;

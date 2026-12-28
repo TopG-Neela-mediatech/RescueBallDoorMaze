@@ -15,7 +15,7 @@ MonoBehaviour:
   title: The Grand Rescue
   objective: Switches 1, 2 and 3 in order, past the shutter, over the holes and into
     the pocket.
-  tip: Spiral in, wait for the shutter, and keep to the top row at the end.
+  tip: Spiral in, wait for the shutter, and keep to the bottom row at the end.
   rescue: 4
   friend: robot
   board: {fileID: 21300000, guid: cab557b0a49a561468067d9e8401c802, type: 3}
@@ -78,10 +78,10 @@ MonoBehaviour:
   - x: 8
     y: 5
   holes:
-  - x: 7
-    y: 8
-  - x: 5
-    y: 8
+  - x: 4
+    y: 7
+  - x: 6
+    y: 7
   shutters:
   - x: 6
     y: 10

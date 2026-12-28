@@ -78,7 +78,7 @@ namespace tmkoc.balldoormaze.EditorTools
             EditorApplication.update -= Tick; EditorApplication.update += Tick;
             Time.timeScale = SessionState.GetString(ShotFlag, "") == "" ? 4f : 2f;
             rt = null; Shoot(null);
-            Application.runInBackground = true;
+            Application.runInBackground = false; Application.runInBackground = true;   // the switch wakes a player that started behind other windows
         }
         private static void OnLog(string m, string st, LogType t)
         {

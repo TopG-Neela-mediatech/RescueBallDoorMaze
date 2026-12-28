@@ -17,8 +17,11 @@ namespace tmkoc.balldoormaze
         [SerializeField] private RotateButton leftButton, rightButton;
         [SerializeField] private float idleSeconds = 10f;
         [SerializeField] private float ghostDegrees = 40f;
-        [SerializeField, Range(0f, 1f)] private float ghostAlpha = 0.35f;
+        [SerializeField, Range(0f, 1f)] private float ghostAlpha = 0.5f;
 
+        [SerializeField] private float handTilt = 68f;
+
+        private Vector3 face = Vector3.one;
         private CanvasGroup handGroup;
         private Coroutine loop;
         private bool watching, showing;
@@ -86,10 +89,14 @@ namespace tmkoc.balldoormaze
         {
             RotateButton b = dir > 0 ? rightButton : leftButton;
             var rt = (RectTransform)b.transform;
+            // The hand comes in from the middle of the screen, so all of it shows beside the button in the corner.
             hand.position = rt.TransformPoint(rt.rect.center);
+            hand.localRotation = Quaternion.Euler(0, 0, -dir * handTilt);
+            face = new Vector3(-dir, 1f, 1f);
+            hand.localScale = face * 1.15f;
             handGroup.DOFade(1f, .25f);
             yield return new WaitForSeconds(.35f);
-            hand.DOScale(.88f, .15f);
+            hand.DOScale(face * .9f, .15f);
             b.DemoPressed = true;
             // out to the side ...
             for (float t = 0f; t < 1f; t += Time.deltaTime / 1.1f)
@@ -99,7 +106,7 @@ namespace tmkoc.balldoormaze
             }
             yield return new WaitForSeconds(.35f);
             b.DemoPressed = false;
-            hand.DOScale(1f, .15f);
+            hand.DOScale(face * 1.15f, .15f);
             // ... and fades there
             for (float t = 0f; t < 1f; t += Time.deltaTime / .4f)
             {

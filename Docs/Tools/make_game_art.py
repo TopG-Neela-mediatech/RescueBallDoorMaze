@@ -13,7 +13,9 @@ def gdd(key):
     f = [f for f in glob.glob(os.path.join(ROOT, "RescueBallDoorMazeGDD", "*.png")) if key in os.path.basename(f)][0]
     return Image.open(f).convert("RGB")
 G = {1: gdd("Workshop"), 2: gdd("Puppy"), 3: gdd("Lift"), 4: gdd("boat"), 5: gdd("Final")}
-def save(im, name): im.save(os.path.join(OUT, name + ".png"))
+FROM_SERVER = ("teddy", "robot", "robot_happy")   # replaced by the Asset Library's teddy and stills of the animated robot: never overwritten here
+def save(im, name):
+    if name not in FROM_SERVER: im.save(os.path.join(OUT, name + ".png"))
 def trim(im):
     a = np.array(im)[..., 3] > 40
     ys, xs = np.where(a)
