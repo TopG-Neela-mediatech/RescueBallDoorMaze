@@ -22,6 +22,9 @@ FAIR_TIPS = {4: "Both ways lead to the pocket. Turn gently past the holes on the
              7: "Let the ball drop to the bottom row, then roll along it. The holes are higher up!",
              9: "In the last room, let the ball drop to the bottom row, then roll to the pocket.",
              10: "Spiral in, wait for the shutter, and keep to the bottom row at the end."}
+# The robot is the rescuer here, not the one who is trapped (the user's rule; the GDD has him behind the doors of levels 1 and 5).
+ANIMALS = {1: "Roll the ball into the pocket to release the monkey's door latch.", 5: "Complete the switch sequence, pass the shutter and reach the pocket to let the deer out."}
+for l in out: l["objective"] = ANIMALS.get(l["n"], l["objective"])
 for l in out:
     if l["n"] in FAIR_HOLES:
         assert len(FAIR_HOLES[l["n"]]) == len(l["holes"]) or l["n"] == 9

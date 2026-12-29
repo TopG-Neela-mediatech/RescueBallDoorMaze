@@ -14,7 +14,7 @@ namespace tmkoc.balldoormaze
     public class RescueView : MonoBehaviour
     {
         [SerializeField] private RectTransform root;     // centre of the rescue column
-        [SerializeField] private Image helper;           // the place of the robot beside the board, once he has been rescued
+        [SerializeField] private Image helper;           // the place of the robot beside the board: he helps to rescue the animals
         [SerializeField] private ArtLibrary art;
         [SerializeField] private AnimalStage animals;    // the animated friends (dog, duck, cat, rabbit, otter, bear)
 
@@ -67,16 +67,13 @@ namespace tmkoc.balldoormaze
             part.Clear(); group = null;
             animals.Clear();
 
-            bool robotHere = level.friend == "robot";
-            helper.gameObject.SetActive(!robotHere);
             helper.enabled = false;      // the picture only shows his place in the editor
             foreach (Transform t in helper.transform) Destroy(t.gameObject);
-            if (!robotHere)
-            {
-                RectTransform hr = helper.rectTransform;
-                animals.Show(AnimalStage.HelperPlace, "robot", hr, new Vector2(0, hr.rect.height * .5f), hr.rect.height);
-                animals.Smile(AnimalStage.HelperPlace);
-            }
+            // The robot is the rescuer: never stuck, always beside the board. For the locked exit doors he has brought his toolbox.
+            RectTransform hr = helper.rectTransform;
+            animals.Show(AnimalStage.HelperPlace, "robot", hr, new Vector2(0, hr.rect.height * .5f), hr.rect.height);
+            animals.Smile(AnimalStage.HelperPlace);
+            if (level.rescue == RescueKind.Exit) UiKit.Picture("Toolbox", hr, art.Get("toolbox"), new Vector2(74, hr.rect.height * .5f - 20f), 46f);
 
             switch (level.rescue)
             {
@@ -119,12 +116,15 @@ namespace tmkoc.balldoormaze
                 case RescueKind.Exit:    // 421 x 371
                     Stage(new Vector2(0, -22), .78f);
                     Add("Card", "card_exit", Vector2.zero);
+                    // locked in: it looks out sadly between the two doors, which the padlock keeps from opening any further
+                    Friend(level.friend, level.friend == "Elephant" ? new Vector2(-70, 76) : new Vector2(-84, 70), level.friend == "Elephant" ? 150 : 168);
                     Add("Left", "exit_left", new Vector2(-109, 39));
                     Add("Right", "exit_right", new Vector2(-6, 39));
                     UiKit.Pivot(part["Left"], new Vector2(0, .5f)); UiKit.Pivot(part["Right"], new Vector2(1, .5f));
-                    Add("Lock", "padlock", new Vector2(-57, 36));
-                    Friend(level.friend, new Vector2(128, 62), 205);
-                    Add("Toolbox", "toolbox", new Vector2(44, 142), 58);   // on the floor beside him, his hands are free to dance
+                    part["Left"].localScale = part["Right"].localScale = new Vector3(.58f, 1f, 1f);
+                    UiKit.Shape("Chain", stage, art.Get("ui_rounded"), new Vector2(-57, 112), new Vector2(112, 12), new Color32(0x4A, 0x5C, 0x78, 255)).transform.SetAsLastSibling();
+                    part["Chain"] = (RectTransform)stage.Find("Chain");
+                    Add("Lock", "padlock", new Vector2(-57, 118));
                     break;
                 case RescueKind.Cage:
                     Stage(new Vector2(0, 80), 1f);
@@ -145,7 +145,7 @@ namespace tmkoc.balldoormaze
         }
 
         /// <summary>The ball fell: the robot beside the board is sorry for a moment, then smiles again.</summary>
-        public void HelperSad() { if (helper.gameObject.activeSelf) StartCoroutine(SadThenSmile()); }
+        public void HelperSad() { StartCoroutine(SadThenSmile()); }
         private IEnumerator SadThenSmile()
         {
             animals.Call(AnimalStage.HelperPlace);
@@ -194,6 +194,7 @@ namespace tmkoc.balldoormaze
                     snd.PlaySFX(SoundManager.SfxType.Latch);
                     part["Lock"].DOAnchorPosY(part["Lock"].anchoredPosition.y - 90f, .45f).SetEase(Ease.InBack);
                     part["Lock"].GetComponent<Image>().DOFade(0f, .2f).SetDelay(.35f);
+                    part["Chain"].GetComponent<Image>().DOFade(0f, .25f).SetDelay(.2f);
                     yield return new WaitForSeconds(.5f);
                     snd.PlaySFX(SoundManager.SfxType.Mechanism);
                     part["Left"].DOScaleX(.12f, .8f).SetEase(Ease.InOutSine);
@@ -219,7 +220,7 @@ namespace tmkoc.balldoormaze
             star.DOKill();
             star.SetParent(root, true);
             star.SetAsLastSibling();
-            float s = star.localScale.x, grow = level.rescue == RescueKind.Exit || level.rescue == RescueKind.Boat ? 1.35f : 1.45f;
+            float s = star.localScale.x, grow = level.rescue == RescueKind.Boat ? 1.35f : 1.45f;
             star.DOScale(s * grow, .5f).SetEase(Ease.OutBack).SetLink(star.gameObject);
             // into the middle of the column, so the bigger friend stays on the screen
             star.DOAnchorPosX(0f, .5f).SetEase(Ease.OutSine).SetLink(star.gameObject);
@@ -232,7 +233,7 @@ namespace tmkoc.balldoormaze
                 .Append(star.DOAnchorPosY(y + 30f, .24f).SetEase(Ease.OutQuad)).Append(star.DOAnchorPosY(y, .22f).SetEase(Ease.InQuad))
                 .Append(star.DOAnchorPosY(y + 18f, .22f).SetEase(Ease.OutQuad)).Append(star.DOAnchorPosY(y, .2f).SetEase(Ease.InQuad));
 
-            if (helper.gameObject.activeSelf) animals.Happy(AnimalStage.HelperPlace);
+            animals.Happy(AnimalStage.HelperPlace);
             if (level.rescue == RescueKind.Exit) StartCoroutine(Gather());
         }
 
@@ -244,19 +245,20 @@ namespace tmkoc.balldoormaze
         }
 
         // The rescued friends come to the open door.
-        private static readonly string[] EarlyFriends = { "Dog", "teddy", "Duck" };
-        private static readonly string[] AllFriends = { "Dog", "teddy", "Duck", "Cat", "Rabbit", "Otter", "Bear" };
+        private static readonly string[] EarlyFriends = { "Monkey", "Dog", "teddy", "Duck" };
+        private static readonly string[] AllFriends = { "Monkey", "Dog", "teddy", "Duck", "Deer", "Cat", "Rabbit", "Otter", "Bear" };
         private IEnumerator Gather()
         {
             string[] who = GameManager.Instance.LevelManager.IsLastLevel ? AllFriends : EarlyFriends;
             for (int i = 0; i < who.Length; i++)
             {
                 bool two = who.Length > 4;
-                int row = two && i >= 4 ? 1 : 0, col = row == 1 ? i - 4 : i, n = row == 1 ? who.Length - 4 : Mathf.Min(4, who.Length);
-                Vector2 p = new Vector2((col - (n - 1) * .5f) * (two ? 82f : 100f), (two ? 118f : 160f) + row * 72f);
-                float h = two ? 74f : 90f;
+                int first = two ? 5 : who.Length, row = i / first, n = row == 0 ? first : who.Length - first;
+                Vector2 p = new Vector2((i % first - (n - 1) * .5f) * (two ? 66f : 84f), (two ? 118f : 160f) + row * 72f);
+                float h = two ? 64f : 80f;
                 RectTransform r;
-                if (animals.Has(who[i])) { r = animals.Show(i + 1, who[i], root, p + new Vector2(0, h * .5f), h).rectTransform; animals.Happy(i + 1); }
+                int place = AnimalStage.FirstSmall + i;
+                if (animals.Has(who[i])) { r = animals.Show(place, who[i], root, p + new Vector2(0, h * .5f), h).rectTransform; animals.Happy(place); }
                 else { r = UiKit.Picture("Friend " + who[i], root, art.Get(who[i]), p, h).rectTransform; UiKit.Pivot(r, new Vector2(.5f, 0f)); }
                 r.localScale = Vector3.zero;
                 r.DOScale(1f, .35f).SetEase(Ease.OutBack).SetLink(r.gameObject);

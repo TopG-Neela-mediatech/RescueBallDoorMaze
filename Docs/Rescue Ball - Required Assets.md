@@ -16,8 +16,9 @@ Everything is in `Assets/ImportedAssets/0GameAssets/RescueBall/`. To swap a pict
 | Robot (`AnimatedAnimals/robot`; `robot`, `robot_happy` are stills of it) | Robot Rescue (Train The Robo rig, `Worried` / `Normal` faces) | no |
 | `teddy` | Asset Library `Objects/Teddy.png` | no |
 | `tray` | server, `Robot Rescue Magnetic Grab/Assets_RobotRescue/robot platform.png` | no |
-| Dog, Cat, Rabbit, Duck, Otter, Bear (`Assets/ImportedAssets/AnimatedAnimals`) | Asset Library `CharactersAnimation_Packages` (rigs + Animator states) | optional: sad states for duck, otter and bear |
+| Monkey, Dog, Duck, Deer, Cat, Rabbit, Otter, Bear, Elephant (`Assets/ImportedAssets/AnimatedAnimals`) | Asset Library `CharactersAnimation_Packages` (rigs + Animator states) | optional: sad states for duck, otter and bear |
 | `Story/story_1` - `story_3`, `Story/outro_1` | put together from the art above + the shared Tapu / Sonu pictures | yes: drawn story panels, 1077 x 622 |
 
-Friends: the first five levels are the GDD's. For the five extra levels of the HTML there is no art of a kitten or a bunny, so they use
-the kitten (cage), bunny (pen), otter (lift) and bear (boat); the last level opens the exit for everyone.
+Friends, one trapped per level: monkey (door), puppy (pen), teddy (lift), duck (boat), deer (exit), kitten (cage), bunny (pen), otter (lift),
+bear (boat), elephant (last exit). The robot is the rescuer and is never trapped. This differs from the GDD, where he is the one behind the
+doors of levels 1 and 5.

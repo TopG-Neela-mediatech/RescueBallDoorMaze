@@ -18,9 +18,10 @@ def room(shelves=True):
     bg = img("BG"); k = H / 1080; bg = bg.resize((round(1920 * k), H), Image.LANCZOS); x = (bg.width - W) // 2; c = bg.crop((x, 0, x + W, H))
     if not shelves: ImageDraw.Draw(c).rectangle((0, 0, W, round(730 * k)), fill=c.getpixel((W // 2, 40)))
     return c
+FR = os.path.join(ROOT, "Docs", "Tools", "friends")   # stills of the animated animals
 def door(c, x, y, k, opened=False):
     f = Image.new("RGBA", (560, 460)); f.alpha_composite(img("door_frame"), (50, 6))
-    r = img("robot", 262); f.alpha_composite(r, (50 + 317 - r.width // 2, 6 + 184))
+    r = img("Monkey_sad", 235, folder=FR); f.alpha_composite(r, (50 + 317 - r.width // 2, 6 + 446 - r.height - 4))
     f.alpha_composite(img("door_leaf"), (92, 50)); f.alpha_composite(img("latch"), (135, 266))
     f = f.resize((round(560 * k), round(460 * k)), Image.LANCZOS); c.alpha_composite(f, (x, y))
 def save(c, name):
@@ -34,8 +35,9 @@ def pocket(b, tx, ty):
     k = 1030 / 412; im = img("pocket", 96); x, y = [(26 + (t - 2) * 40 + 20) * k for t in (tx, ty)]; b.alpha_composite(im, (round(x - 48), round(y - 48)))
 NEW = os.path.join(A, "NewUI")
 
-c = room(False); door(c, 800, 90, 1.42); shadow(c, 300, 850, 210); shadow(c, 560, 850, 210)
-put(c, img("tapu", 520, folder=NEW), 300, 850); put(c, img("sonu", 520, folder=NEW), 560, 850); save(c, "story_1")
+c = room(False); door(c, 800, 90, 1.42)
+for x, w in ((190, 200), (430, 200), (690, 230)): shadow(c, x, 850, w)
+put(c, img("tapu", 500, folder=NEW), 190, 850); put(c, img("sonu", 500, folder=NEW), 430, 850); put(c, img("robot_happy", 420), 690, 850); save(c, "story_1")
 
 c = room(False); door(c, 960, 190, 1.12)
 b = img("board_1"); pocket(b, 2, 8); ball(b, 1, 2, 4); b = b.resize((720, 720), Image.LANCZOS)
@@ -48,9 +50,8 @@ L, Rr = img("btn_left", 190), img("btn_right", 190); put(c, L, 230, 860); put(c,
 h = img("TutorialHand", 270, folder=NEW); c.alpha_composite(h, (W - 300, 690)); save(c, "story_3")
 
 c = room(False); put(c, img("card_exit").resize((1, 1)), 0, 1)
-FR = os.path.join(ROOT, "Docs", "Tools", "friends")   # stills of the animated animals
-for n, hh, x, y, f in (("Bear", 320, 270, 735, FR), ("robot_happy", 430, 800, 760, R), ("Otter", 240, 1330, 725, FR), ("Rabbit", 330, 1085, 760, FR), ("Cat", 300, 525, 770, FR),
-                       ("Dog", 270, 1290, 895, FR), ("teddy", 270, 330, 895, R), ("Duck", 230, 810, 895, FR)):
+for n, hh, x, y, f in (("Bear", 320, 190, 735, FR), ("Deer", 350, 500, 735, FR), ("robot_happy", 450, 800, 755, R), ("Elephant", 330, 1130, 735, FR), ("Otter", 230, 1440, 725, FR),
+                       ("teddy", 250, 150, 895, R), ("Cat", 260, 370, 895, FR), ("Monkey", 270, 620, 895, FR), ("Duck", 200, 830, 895, FR), ("Rabbit", 290, 1040, 895, FR), ("Dog", 260, 1300, 895, FR)):
     shadow(c, x, y, hh * .8); put(c, img(n, hh, folder=f), x, y)
 save(c, "outro_1")
 print("story ->", OUT)

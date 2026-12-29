@@ -208,13 +208,13 @@ namespace tmkoc.balldoormaze.EditorTools
         }
         [System.Serializable] private class LevelFile { public LevelJson[] levels; }
 
-        // Levels 1-5: the GDD's friends. Levels 6-10: the friends of the HTML. All animals are the animated rigs of the server's Asset Library.
+        // The user's rule (not the GDD's): animals are trapped, the robot is the rescuer and never stuck himself. All animals are the animated rigs of the server's Asset Library.
         private static readonly (RescueKind kind, string friend, string title)[] Rescues =
         {
-            (RescueKind.Door, "robot", "Open the Workshop Door"), (RescueKind.Pen, "Dog", "Free the Puppy"), (RescueKind.Lift, "teddy", "Lower Teddy's Lift"),
-            (RescueKind.Boat, "Duck", "Launch the Toy Boat"), (RescueKind.Exit, "robot", "Open the Final Rescue Exit"),
+            (RescueKind.Door, "Monkey", "Open the Workshop Door"), (RescueKind.Pen, "Dog", "Free the Puppy"), (RescueKind.Lift, "teddy", "Lower Teddy's Lift"),
+            (RescueKind.Boat, "Duck", "Launch the Toy Boat"), (RescueKind.Exit, "Deer", "Open the Final Rescue Exit"),
             (RescueKind.Cage, "Cat", "Free the Kitten"), (RescueKind.Pen, "Rabbit", "Garden Gate Hop"), (RescueKind.Lift, "Otter", "Shutter Dash"),
-            (RescueKind.Boat, "Bear", "Bear's Boat"), (RescueKind.Exit, "robot", "The Grand Rescue"),
+            (RescueKind.Boat, "Bear", "Bear's Boat"), (RescueKind.Exit, "Elephant", "The Grand Rescue"),
         };
 
         private static LevelData[] BuildLevels()
@@ -240,7 +240,7 @@ namespace tmkoc.balldoormaze.EditorTools
         // Captions = the voice lines slide1-3 / outro1 in AudioXL (Docs/Tools/make_audio_script.py).
         private static StoryData BuildStory() => BuildStoryData("RescueBallStory", new (string, string)[]
         {
-            (Art + "Story/story_1.png", "Oh no! Our robot friend is stuck behind the door! Let's help!"),
+            (Art + "Story/story_1.png", "Oh no! The little monkey is stuck behind the door! Let's help Robot save it!"),
             (Art + "Story/story_2.png", "Roll the red ball into the green pocket, and the door will open!"),
             (Art + "Story/story_3.png", "Hold a blue button to turn the maze. The ball always rolls down!"),
         });
@@ -457,6 +457,9 @@ namespace tmkoc.balldoormaze.EditorTools
             ("Duck", "Duck", "DuckIdle", "", "DuckJump", "DuckJump"),
             ("Otter", "Otter", "OtterIdle", "", "OtterStandUp", "OtterStandUp"),
             ("Bear", "Bear", "BearIdle", "", "BearRoar", "BearRoar"),
+            ("Monkey", "Monkey", "MonkeySad", "", "MonkeyHappy", "MonkeyHappy"),
+            ("Deer", "Deer", "DeerSad", "", "DeerHappy", "DeerHappy"),
+            ("Elephant", "Elephant", "ElephantSad", "", "ElephantHappy", "ElephantHappy"),
             ("robot", "Robot_Rig", "Idle", "Sad", "Dance", "Dance"),   // Robot Rescue's robot, see BuildRobot
         };
         private const string AnimalFolder = "Assets/ImportedAssets/AnimatedAnimals/";

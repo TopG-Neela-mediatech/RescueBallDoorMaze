@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Level1
   m_EditorClassIdentifier: 
   title: Open the Workshop Door
-  objective: Roll the ball into the pocket to release the robot's door latch.
+  objective: Roll the ball into the pocket to release the monkey's door latch.
   tip: Hold a blue button to turn the board. The ball rolls downhill!
   rescue: 0
-  friend: robot
+  friend: Monkey
   board: {fileID: 21300000, guid: 2c6689cddcc78234f8c9db83ae005251, type: 3}
   carve:
   - x0: 2

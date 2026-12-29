@@ -3,7 +3,7 @@
   {
    "n": 1,
    "title": "Open the Workshop Door",
-   "objective": "Roll the ball into the pocket to release the robot's door latch.",
+   "objective": "Roll the ball into the pocket to release the monkey's door latch.",
    "tip": "Hold a blue button to turn the board. The ball rolls downhill!",
    "carve": [
     {
@@ -248,7 +248,7 @@
   {
    "n": 5,
    "title": "Open the Final Rescue Exit",
-   "objective": "Complete the switch sequence, pass the shutter and reach the pocket to open the exit.",
+   "objective": "Complete the switch sequence, pass the shutter and reach the pocket to let the deer out.",
    "tip": "Switch 1, then switch 2. Wait for the shutter to open, then roll through.",
    "carve": [
     {

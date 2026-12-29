@@ -24,7 +24,7 @@ MainCanvas                 Canvas + CanvasScaler (1920x1080, match height) + Tab
   BGPanel/Background       plain fill behind everything
   LevelMain/PlayArea       1280x720 area, scaled by TabSwitcher to fit any phone / tablet
     ArenaBackground        the workshop picture
-    Helper                 the robot, once he has been rescued
+    Helper                 the robot, the rescuer: beside the board in every level
     Rescue                 RescueView: the stuck friend and the door / pen / lift / boat / cage
     Board, Ghost, Tray     MazeView: turning maze, faint tutorial copy, tray for a fallen ball
   HUD                      back button (left), goal pill (right), two blue turn buttons, hand; never moved at runtime
@@ -72,7 +72,7 @@ Voice direction: a warm, cheerful big-sister / big-brother narrator for ages 3-6
 
 | Key | Line | Emotion |
 |---|---|---|
-| `slide1` | "Oh no! Our robot friend is stuck behind the door! Let's help!" | Excited |
+| `slide1` | "Oh no! The little monkey is stuck behind the door! Let's help Robot save it!" | Excited |
 | `slide2` | "Roll the red ball into the green pocket, and the door will open!" | Encouraging |
 | `slide3` | "Hold a blue button to turn the maze. The ball always rolls down!" | Informative |
 
@@ -80,16 +80,16 @@ Voice direction: a warm, cheerful big-sister / big-brother narrator for ages 3-6
 
 | Key | Line | Emotion |
 |---|---|---|
-| `levelintro1` | "Oh no, our robot friend is stuck behind the door! Turn the maze and roll the ball into the green pocket to open it!" | Encouraging |
+| `levelintro1` | "Oh no, the little monkey is stuck behind the door! Turn the maze and roll the ball into the green pocket to open it!" | Encouraging |
 | `levelintro2` | "Oh no, the little puppy is stuck in the pen! Turn the maze and roll the ball into the green pocket to free it!" | Encouraging |
 | `levelintro3` | "Oh no, Teddy is stuck up on the lift! Roll the ball over button one, then button two, then into the green pocket!" | Encouraging |
 | `levelintro4` | "Oh no, the little duck's boat is stuck! Roll the ball past the dark holes and into the green pocket to help it float!" | Encouraging |
-| `levelintro5` | "Oh no, the big exit door is locked! Roll the ball over the buttons, past the sliding door, and into the green pocket!" | Encouraging |
+| `levelintro5` | "Oh no, the little deer is locked in! Roll the ball over the buttons, past the sliding door, and into the green pocket!" | Encouraging |
 | `levelintro6` | "Oh no, the little kitten is stuck in a cage! Roll the ball over one, two and three, then into the green pocket!" | Encouraging |
 | `levelintro7` | "Oh no, the little bunny is stuck in the pen! Roll the ball over the button, past the holes, and into the green pocket!" | Encouraging |
 | `levelintro8` | "Oh no, our otter friend is stuck up on the lift! Roll the ball past the sliding doors and into the green pocket!" | Encouraging |
 | `levelintro9` | "Oh no, our bear friend's boat is stuck! Roll the ball over the buttons, past the holes, and into the green pocket!" | Encouraging |
-| `levelintro10` | "Oh no, the last door is locked! Roll the ball over one, two and three, then into the green pocket to open it!" | Encouraging |
+| `levelintro10` | "Oh no, the little elephant is locked in! Roll the ball over one, two and three, then into the green pocket!" | Encouraging |
 
 ### Ball fell into a hole (it drops into the tray, then a new try starts) - one picked at random, never within 8 s
 

@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: Open the Final Rescue Exit
   objective: Complete the switch sequence, pass the shutter and reach the pocket
-    to open the exit.
+    to let the deer out.
   tip: Switch 1, then switch 2. Wait for the shutter to open, then roll through.
   rescue: 4
-  friend: robot
+  friend: Deer
   board: {fileID: 21300000, guid: f89550febfc4e6c46bce9ed012a01087, type: 3}
   carve:
   - x0: 2
