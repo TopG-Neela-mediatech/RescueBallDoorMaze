@@ -36,18 +36,21 @@ def pocket(b, tx, ty):
 def flag(c, x, y, h): c.alpha_composite(img("flag", h), (round(x - h * .012), round(y - h * .98)))   # always upright, foot in the hole
 NEW = os.path.join(A, "NewUI")
 
-c = room()   # all the animals are stuck, the robot wants to help
-cage(c, 505, 640, 290, "Rabbit", .56, -.045); cage(c, 1111, 640, 290, "Deer", .56, -.13)
-cage(c, 235, 875, 390, "Monkey", .53, -.075); cage(c, 1381, 875, 390, "Tiger", .5, .09)
-shadow(c, 808, 875, 260); put(c, img("robot_sad", 440, folder=FR), 808, 875); save(c, "story_1")
+def child(c, name, h, show, cx):   # from the chest up, at the lower edge of the picture
+    im = Image.open(os.path.join(FR, name + ".png")).convert("RGBA"); im = im.crop(im.getbbox()); im = im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
+    c.alpha_composite(im.crop((0, 0, im.width, show)), (round(cx - im.width / 2), H - 14 - show))
+c = room()   # Tapu and Sonu find the animals in the cages (the story of the GDD)
+cage(c, 555, 560, 290, "Rabbit", .56, -.045); cage(c, 1061, 560, 290, "Deer", .56, -.13)
+cage(c, 245, 810, 390, "Monkey", .53, -.075); cage(c, 1371, 810, 390, "Tiger", .5, .09)
+child(c, "Tapu_sad", 690, 345, 685); child(c, "Sonu_sad", 610, 318, 1000); save(c, "story_1")
 
 c = room()   # turn the maze, roll the ball to the flag, the cage opens
 cage(c, 1330, 610, 380, "Monkey", .53, -.075)
 b = img("board_1"); pocket(b, 2, 8); ball(b, 1, 9, 4); b = b.resize((640, 640), Image.LANCZOS).rotate(-22, Image.BICUBIC, expand=True)
-X = 690; c.alpha_composite(b, (X - b.width // 2, 40))
+X = 745; c.alpha_composite(b, (X - b.width // 2, 40))
 u, v, t = 640 * (46 / 412 - .5), 640 * (286 / 412 - .5), math.radians(22)   # the hole on the turned board
 flag(c, X + u * math.cos(t) - v * math.sin(t), 40 + b.height / 2 + u * math.sin(t) + v * math.cos(t), 100)
-put(c, img("btn_left", 190), 170, 870); put(c, img("btn_right", 190), W - 230, 870)
+shadow(c, 170, 640, 200); put(c, img("robot_happy", 370), 170, 640); put(c, img("btn_left", 190), 170, 870); put(c, img("btn_right", 190), W - 230, 870)
 c.alpha_composite(img("TutorialHand", 250, folder=NEW), (W - 290, 675)); save(c, "story_2")
 
 c = room(); 

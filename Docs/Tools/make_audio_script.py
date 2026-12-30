@@ -14,8 +14,8 @@ A = "rescueball"
 
 ROWS = [
     "## Opening story (first launch only; 2 slides; the captions in the builder's BuildStory() are the same text)",
-    ("Oh no! The animals are stuck in cages! Let's help Robot save them!", "Excited", "slide1"),
-    ("Turn the maze. Roll the ball to the flag to open each cage!", "Encouraging", "slide2"),
+    ("Oh no! Tapu and Sonu found some animals stuck in cages!", "Excited", "slide1"),
+    ("Robot's maze can open the cages! Roll the ball to the flag to set them free!", "Encouraging", "slide2"),
     "## Level intros (one pattern, about the same length: ~20 words in short sentences, assumed ~7.5 s; the intro camera is timed to it: 1) \"Oh no, X is stuck!\" zoom on the friend, 2) what to do: pan to the hole with the flag, then to the ball, 3) \"... to the flag!\" back to the full view. Never a level number; always ONE friend)",
     ("Oh no, the little monkey is stuck! Turn the maze. Roll the ball to the flag, and the cage will open!", "Encouraging", "levelintro1"),
     ("Oh no, the little puppy is stuck! Turn the maze. Roll the ball to the flag, and set the puppy free!", "Encouraging", "levelintro2"),
@@ -91,7 +91,10 @@ for row in ws.iter_rows():
         c.font = Font(name="Arial", size=10, bold=c.row == 1)
         c.alignment = Alignment(vertical="top", wrap_text=c.column == 1 and c.row > 1)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
-wb.save(OUT)
+try:
+    wb.save(OUT); locked = False
+except PermissionError:   # open in Excel: the .md is still written
+    locked = True
 print(f"{len(entries)} rows -> {OUT}")
 
 # --- mapper check: every key in SoundManager.AudioMapper has a row and every row a key ---
@@ -133,3 +136,4 @@ md = re.sub(r"(<!-- clips:begin -->\n).*?(<!-- clips:end -->)", lambda m: m.grou
 md = md.replace("{{COUNT}}", str(len(keys)))
 open(MD, "w", encoding="utf-8").write(md)
 print("md tables ->", MD)
+if locked: raise SystemExit("THE XLSX WAS NOT UPDATED: close it in Excel and run this again")

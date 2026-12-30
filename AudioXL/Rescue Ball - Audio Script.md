@@ -73,8 +73,8 @@ Voice direction: a warm, cheerful big-sister / big-brother narrator for ages 3-6
 
 | Key | Line | Emotion |
 |---|---|---|
-| `slide1` | "Oh no! The animals are stuck in cages! Let's help Robot save them!" | Excited |
-| `slide2` | "Turn the maze. Roll the ball to the flag to open each cage!" | Encouraging |
+| `slide1` | "Oh no! Tapu and Sonu found some animals stuck in cages!" | Excited |
+| `slide2` | "Robot's maze can open the cages! Roll the ball to the flag to set them free!" | Encouraging |
 
 ### Level intros (one pattern, about the same length: ~20 words in short sentences, assumed ~7.5 s; the intro camera is timed to it: 1) "Oh no, X is stuck!" zoom on the friend, 2) what to do: pan to the hole with the flag, then to the ball, 3) "... to the flag!" back to the full view. Never a level number; always ONE friend)
 

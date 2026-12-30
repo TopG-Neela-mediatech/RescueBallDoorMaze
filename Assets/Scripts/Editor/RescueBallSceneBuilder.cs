@@ -240,8 +240,8 @@ namespace tmkoc.balldoormaze.EditorTools
         // Captions = the voice lines slide1-2 / outro1 in AudioXL (Docs/Tools/make_audio_script.py).
         private static StoryData BuildStory() => BuildStoryData("RescueBallStory", new (string, string)[]
         {
-            (Art + "Story/story_1.png", "Oh no! The animals are stuck in cages! Let's help Robot save them!"),
-            (Art + "Story/story_2.png", "Turn the maze. Roll the ball to the flag to open each cage!"),
+            (Art + "Story/story_1.png", "Oh no! Tapu and Sonu found some animals stuck in cages!"),
+            (Art + "Story/story_2.png", "Robot's maze can open the cages! Roll the ball to the flag to set them free!"),
         });
         private static StoryData BuildOutro() => BuildStoryData("RescueBallOutro", new (string, string)[]
         {
