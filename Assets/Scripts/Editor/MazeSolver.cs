@@ -27,11 +27,12 @@ namespace tmkoc.balldoormaze.EditorTools
                 double t = EditorApplication.timeSinceStartup;
                 var sim = new MazeSim(d);
                 List<int> p = Solve(sim, sim.NewState(), 3000);
-                sb.Append($"  level {n}: ");
+                sb.Append($"  level {n} ({d.timeLimit:0}s): ");
                 foreach (var (who, sees, reaction, sloppy, speed, enough) in Children)
                 {
                     var c = ChildPlayer(sim, sees, 20, reaction, sloppy, 180f, speed, enough);
-                    sb.Append($"{who} {c.falls:0.0} falls {c.seconds:0}s wins {c.won:P0}; ");
+                    var t30 = ChildPlayer(sim, sees, 40, reaction, sloppy, d.timeLimit, speed, enough, 11);   // the same child against the clock
+                    sb.Append($"{who} {c.falls:0.0} falls {c.seconds:0}s wins {c.won:P0}, in time {t30.won:P0}; ");
                 }
                 sb.AppendLine($"exact {(p != null ? $"OK in {p.Count} turns: {string.Join(" ", p)}" : "NOT SOLVED")} ({EditorApplication.timeSinceStartup - t:0.0}s)");
             }

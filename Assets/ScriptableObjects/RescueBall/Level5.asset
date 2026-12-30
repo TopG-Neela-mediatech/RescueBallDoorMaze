@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad8f307326772594a9cb10c4ae836bde, type: 3}
   m_Name: Level5
   m_EditorClassIdentifier: 
-  title: Open the Final Rescue Exit
-  objective: Complete the switch sequence, pass the shutter and reach the pocket
-    to let the deer out.
-  tip: Switch 1, then switch 2. Wait for the shutter to open, then roll through.
-  rescue: 4
+  title: Free the Deer
+  objective: Roll over the yellow buttons, then into the hole with the flag to open
+    the deer's cage.
+  tip: Press both buttons. Wait for the moving gate to open, then roll through.
   friend: Deer
   board: {fileID: 21300000, guid: f89550febfc4e6c46bce9ed012a01087, type: 3}
+  timeLimit: 60
   carve:
   - x0: 2
     y0: 2

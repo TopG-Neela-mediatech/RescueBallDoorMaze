@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Level10
   m_EditorClassIdentifier: 
   title: The Grand Rescue
-  objective: Switches 1, 2 and 3 in order, past the shutter, over the holes and into
-    the pocket.
-  tip: Spiral in, wait for the shutter, and keep to the bottom row at the end.
-  rescue: 4
+  objective: Roll over the yellow buttons, then into the hole with the flag to open
+    the elephant's cage.
+  tip: Spiral in, wait for the moving gate, and keep to the bottom row at the end.
   friend: Elephant
   board: {fileID: 21300000, guid: cab557b0a49a561468067d9e8401c802, type: 3}
+  timeLimit: 60
   carve:
   - x0: 2
     y0: 2

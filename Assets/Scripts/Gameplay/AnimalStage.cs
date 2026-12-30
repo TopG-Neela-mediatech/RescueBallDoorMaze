@@ -6,8 +6,7 @@ namespace tmkoc.balldoormaze
 {
     /// <summary>
     /// The animated animals of the Asset Library (sprite rigs with an Animator) inside the UI: each one plays far away from the scene in front
-    /// of its own small camera spot, and the UI shows that spot as a picture. One big place for the stuck friend, one for the robot, small ones for the
-    /// friends who gather at the last doors. The camera only runs while somebody is on stage.
+    /// of its own small camera spot, and the UI shows that spot as a picture. One place for the animal in the cage, one for the robot. The camera only runs while somebody is on stage.
     /// </summary>
     public class AnimalStage : MonoBehaviour
     {
@@ -24,7 +23,7 @@ namespace tmkoc.balldoormaze
             public string call;
             [Tooltip("Just freed.")]
             public string freed;
-            [Tooltip("Afterwards, and when the friends gather.")]
+            [Tooltip("Afterwards.")]
             public string happy;
             [Tooltip("Only the robot: the two faces of his screen (renderer \"Face\" in the rig).")]
             public Sprite sadFace, happyFace;
@@ -34,11 +33,11 @@ namespace tmkoc.balldoormaze
         [SerializeField] private Camera stageCamera;
         [SerializeField] private Material pictureMaterial;
 
-        // Texture 3072 x 1024 = 60 x 20 units, three squares: the stuck friend, the robot who helps, and sixteen small places for the gathering.
-        public const int HelperPlace = 1, FirstSmall = 2;
+        // Texture 2048 x 1024 = 40 x 20 units, two squares: the animal in the cage and the robot who helps.
+        public const int HelperPlace = 1;
         private const float H = 20f, FeetAt = .12f, Body = .58f;
-        private readonly Animator[] onStage = new Animator[18];
-        private readonly Animal[] who = new Animal[18];
+        private readonly Animator[] onStage = new Animator[2];
+        private readonly Animal[] who = new Animal[2];
         private RenderTexture texture;
 
         public bool Has(string name) => Find(name) != null;
@@ -48,9 +47,8 @@ namespace tmkoc.balldoormaze
             return null;
         }
 
-        private const float Aspect = 3f, Third = 1f / 3f;
-        private static Rect Place(int i) => i < FirstSmall ? new Rect(i * Third, 0, Third, 1f)
-            : new Rect(2f * Third + (i - FirstSmall) % 4 * Third / 4f, (i - FirstSmall) / 4 * .25f, Third / 4f, .25f);
+        private const float Aspect = 2f;
+        private static Rect Place(int i) => new Rect(i * .5f, 0f, .5f, 1f);
 
         /// <summary>Puts an animal on a place (0 = big) and returns its picture, standing on "feet" (y down), about "height" tall.</summary>
         public RawImage Show(int place, string name, Transform parent, Vector2 feet, float height)
@@ -58,7 +56,7 @@ namespace tmkoc.balldoormaze
             Animal a = Find(name);
             if (texture == null)
             {
-                texture = new RenderTexture(3072, 1024, 16, RenderTextureFormat.ARGB32) { name = "AnimalStage" };
+                texture = new RenderTexture(2048, 1024, 16, RenderTextureFormat.ARGB32) { name = "AnimalStage" };
                 stageCamera.targetTexture = texture;
             }
             stageCamera.orthographicSize = H / 2f;

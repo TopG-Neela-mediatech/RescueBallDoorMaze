@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Level2
   m_EditorClassIdentifier: 
   title: Free the Puppy
-  objective: Reach the pocket to open the puppy's playpen gate.
+  objective: Roll the ball into the hole with the flag to open the puppy's cage.
   tip: If the ball rolls into a dead end, turn back to the fork and try the other
     way.
-  rescue: 1
   friend: Dog
   board: {fileID: 21300000, guid: 9b4bfc332a896374d9aa5251f2542eb0, type: 3}
+  timeLimit: 30
   carve:
   - x0: 2
     y0: 2

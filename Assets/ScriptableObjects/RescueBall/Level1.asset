@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad8f307326772594a9cb10c4ae836bde, type: 3}
   m_Name: Level1
   m_EditorClassIdentifier: 
-  title: Open the Workshop Door
-  objective: Roll the ball into the pocket to release the monkey's door latch.
-  tip: Hold a blue button to turn the board. The ball rolls downhill!
-  rescue: 0
+  title: Free the Monkey
+  objective: Roll the ball into the hole with the flag to open the monkey's cage.
+  tip: Hold a purple button to turn the maze. The ball rolls downhill!
   friend: Monkey
   board: {fileID: 21300000, guid: 2c6689cddcc78234f8c9db83ae005251, type: 3}
+  timeLimit: 30
   carve:
   - x0: 2
     y0: 3

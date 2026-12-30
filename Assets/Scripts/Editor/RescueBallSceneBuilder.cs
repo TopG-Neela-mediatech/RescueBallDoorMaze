@@ -41,7 +41,7 @@ namespace tmkoc.balldoormaze.EditorTools
             Transform backButton = FindDeep(mainCanvas.transform, "PlayschoolBackButton");
             if (backButton == null) backButton = mainCanvas.GetComponentInChildren<Button>(true).transform;
             var saved = CaptureRects(mainCanvas.transform);
-            Transform oldBg = FindDeep(mainCanvas.transform, "ArenaBackground");
+            Transform oldBg = mainCanvas.transform.Find("BGPanel/Background");
             Sprite bg = oldBg != null && oldBg.GetComponent<Image>().sprite != null ? oldBg.GetComponent<Image>().sprite : A("BG");
             backButton.SetParent(null, false);
             for (int i = mainCanvas.transform.childCount - 1; i >= 0; i--) Object.DestroyImmediate(mainCanvas.transform.GetChild(i).gameObject);
@@ -66,7 +66,8 @@ namespace tmkoc.balldoormaze.EditorTools
         // Placed by hand in the scene: a rebuild keeps these values.
         private static readonly string[] KeepPaths =
         {
-            "HUD/TopBar", "HUD/TopBar/PlayschoolBackButton", "HUD/TopBar/Goals", "HUD/RotateLeft", "HUD/RotateRight",
+            "BGPanel/Background",
+            "HUD/TopBar", "HUD/TopBar/PlayschoolBackButton", "HUD/TopBar/Timer", "HUD/TopBar/Timer/Icon", "HUD/TopBar/Timer/Text", "HUD/RotateLeft", "HUD/RotateRight",
             "LevelMain/PlayArea/Board", "LevelMain/PlayArea/Rescue", "LevelMain/PlayArea/Helper", "LevelMain/PlayArea/Tray",
         };
         private struct SavedRect { public Vector2 aMin, aMax, pivot, pos, size; public float font; public Vector3 scale; }
@@ -208,13 +209,12 @@ namespace tmkoc.balldoormaze.EditorTools
         }
         [System.Serializable] private class LevelFile { public LevelJson[] levels; }
 
-        // The user's rule (not the GDD's): animals are trapped, the robot is the rescuer and never stuck himself. All animals are the animated rigs of the server's Asset Library.
-        private static readonly (RescueKind kind, string friend, string title)[] Rescues =
+        // The user's rules (not the GDD's): only animated animals are trapped, always in the blue cage; the robot is the rescuer.
+        // Clock: 30 s on the starting levels, a minute on the difficult ones (checked with the simulated children of Check Mazes).
+        private static readonly (string friend, string title, float seconds)[] Rescues =
         {
-            (RescueKind.Door, "Monkey", "Open the Workshop Door"), (RescueKind.Pen, "Dog", "Free the Puppy"), (RescueKind.Lift, "teddy", "Lower Teddy's Lift"),
-            (RescueKind.Boat, "Duck", "Launch the Toy Boat"), (RescueKind.Exit, "Deer", "Open the Final Rescue Exit"),
-            (RescueKind.Cage, "Cat", "Free the Kitten"), (RescueKind.Pen, "Rabbit", "Garden Gate Hop"), (RescueKind.Lift, "Otter", "Shutter Dash"),
-            (RescueKind.Boat, "Bear", "Bear's Boat"), (RescueKind.Exit, "Elephant", "The Grand Rescue"),
+            ("Monkey", "Free the Monkey", 30), ("Dog", "Free the Puppy", 30), ("Tiger", "Free the Tiger", 60), ("Owl", "Free the Owl", 30), ("Deer", "Free the Deer", 60),
+            ("Cat", "Free the Kitten", 60), ("Rabbit", "Free the Bunny", 60), ("Otter", "Free the Otter", 60), ("Bear", "Free the Bear", 60), ("Elephant", "The Grand Rescue", 60),
         };
 
         private static LevelData[] BuildLevels()
@@ -225,7 +225,7 @@ namespace tmkoc.balldoormaze.EditorTools
             {
                 LevelJson j = file.levels[i];
                 var d = CreateOrReplace<LevelData>($"{DataFolder}/Level{j.n}.asset");
-                d.title = Rescues[i].title; d.objective = j.objective; d.tip = j.tip; d.rescue = Rescues[i].kind; d.friend = Rescues[i].friend;
+                d.title = Rescues[i].title; d.objective = j.objective; d.tip = j.tip; d.friend = Rescues[i].friend; d.timeLimit = Rescues[i].seconds;
                 d.board = A("board_" + j.n);
                 d.carve = j.carve; d.start = j.start; d.goal = j.goal; d.switches = j.switches; d.gates = j.gates; d.holes = j.holes; d.shutters = j.shutters;
                 EditorUtility.SetDirty(d);
@@ -237,16 +237,15 @@ namespace tmkoc.balldoormaze.EditorTools
         #endregion
 
         #region Story
-        // Captions = the voice lines slide1-3 / outro1 in AudioXL (Docs/Tools/make_audio_script.py).
+        // Captions = the voice lines slide1-2 / outro1 in AudioXL (Docs/Tools/make_audio_script.py).
         private static StoryData BuildStory() => BuildStoryData("RescueBallStory", new (string, string)[]
         {
-            (Art + "Story/story_1.png", "Oh no! The little monkey is stuck behind the door! Let's help Robot save it!"),
-            (Art + "Story/story_2.png", "Roll the red ball into the green pocket, and the door will open!"),
-            (Art + "Story/story_3.png", "Hold a blue button to turn the maze. The ball always rolls down!"),
+            (Art + "Story/story_1.png", "Oh no! The animals are stuck in cages! Let's help Robot save them!"),
+            (Art + "Story/story_2.png", "Turn the maze. Roll the ball to the flag to open each cage!"),
         });
         private static StoryData BuildOutro() => BuildStoryData("RescueBallOutro", new (string, string)[]
         {
-            (Art + "Story/outro_1.png", "Hooray! All our friends are free! You are a Rescue Ball Champion!"),
+            (Art + "Story/outro_1.png", "Hooray! All the animals are free! You are a super helper!"),
         });
         private static readonly Color StoryInk = new Color32(0x4A, 0x22, 0x00, 255);
         private const string StoryBg = "Assets/ImportedAssets/StoryMode/UI_BGs_0005.png";
@@ -280,7 +279,7 @@ namespace tmkoc.balldoormaze.EditorTools
             public Image helper; public Button backButton;
             public AnimalStage animals; public MazeCamera camera; public MazeView maze; public RescueView rescueView; public ArtLibrary art;
             public RotateButton left, right; public TapToSkip tap;
-            public GameObject goals; public GameObject[] pipRoots; public Image[] pipFills; public Image pocketPip, pocketTick;
+            public TextMeshProUGUI timerText;
             public ConfettiBurst confetti; public HUDController hudController;
             public GameManager gameManager; public LevelManager levelManager; public SoundManager soundManager;
             public MazeMissionController mission; public TutorialController tutorial; public StoryController story;
@@ -293,15 +292,15 @@ namespace tmkoc.balldoormaze.EditorTools
         private static void BuildCanvas(Transform canvas, Transform backButton, Sprite bg, Refs r)
         {
             RectTransform bgPanel = Stretch(Node("BGPanel", canvas));
-            Image fill = Img("Background", bgPanel, null, Vector2.zero, Vector2.zero);
-            Stretch(fill.rectTransform);
-            fill.color = new Color32(0xFD, 0xE9, 0xCE, 255);
+            // ONE background picture, as the user placed it: full screen, aspect kept, enlarged 1.35 (fills 4:3 tablets to 21:9 phones). Never a second copy in the PlayArea.
+            Image back = Img("Background", bgPanel, bg, Vector2.zero, Vector2.zero);
+            Stretch(back.rectTransform);
+            back.preserveAspect = true;
+            back.rectTransform.localScale = Vector3.one * 1.35f;
 
             RectTransform levelMain = Stretch(Node("LevelMain", canvas));
             r.camera = levelMain.gameObject.AddComponent<MazeCamera>();
             r.playArea = Node("PlayArea", levelMain, Vector2.zero, new Vector2(1280, 720));
-            Image room = Img("ArenaBackground", r.playArea, bg, Vector2.zero, new Vector2(1280, 720));
-            room.gameObject.AddComponent<BackgroundCover>();
 
             r.helper = Img("Helper", r.playArea, A("robot"), At(118, 572), new Vector2(228, 228));
             UiKit.Pivot(r.helper.rectTransform, new Vector2(.5f, 0f));
@@ -359,28 +358,12 @@ namespace tmkoc.balldoormaze.EditorTools
             backRt.sizeDelta = Fit(backImg.sprite, new Vector2(IconSize, IconSize));
             r.backButton = backButton.GetComponent<Button>();
 
-            // goal pill where the lives pill sits in the other games: switch 1, 2, 3, green pocket
-            Image pill = Sliced("Goals", top, S(PillWide), Vector2.zero, new Vector2(430, 105), 230f / 105f);
+            // timer pill: size, place, icon and number exactly like the lives pill of Bounce To The Rescue (the user's HUD values)
+            Image pill = Sliced("Timer", top, S(PillWide), Vector2.zero, new Vector2(250, IconSize), 230f / IconSize);
             pill.rectTransform.anchorMin = pill.rectTransform.anchorMax = pill.rectTransform.pivot = new Vector2(1f, 0.5f);
             pill.rectTransform.anchoredPosition = new Vector2(-75f, -50f);
-            r.goals = pill.gameObject;
-            r.pipRoots = new GameObject[3]; r.pipFills = new Image[3];
-            var layout = pill.gameObject.AddComponent<HorizontalLayoutGroup>();
-            layout.childAlignment = TextAnchor.MiddleCenter; layout.childControlWidth = layout.childControlHeight = false;
-            layout.childForceExpandWidth = layout.childForceExpandHeight = false; layout.spacing = 6; layout.padding = new RectOffset(24, 24, 0, 0);
-            var fitter = pill.gameObject.AddComponent<ContentSizeFitter>();   // the pill is as long as its goals; its right end stays put
-            fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
-            for (int i = 0; i < 3; i++)
-            {
-                RectTransform pip = Node("Goal" + (i + 1), pill.rectTransform, Vector2.zero, new Vector2(104, 72));
-                r.pipFills[i] = Img("Fill", pip, A("ui_circle"), new Vector2(-16, 0), new Vector2(70, 70));
-                Txt("Number", r.pipFills[i].rectTransform, (i + 1).ToString(), Vector2.zero, new Vector2(70, 70), 44, new Color32(0x3C, 0x1A, 0x78, 255));
-                Img("Arrow", pip, A("ui_triangle"), new Vector2(38, 0), new Vector2(24, 24)).color = new Color32(0x7D, 0x24, 0xB8, 255);
-                r.pipRoots[i] = pip.gameObject;
-            }
-            RectTransform pocket = Node("Pocket", pill.rectTransform, Vector2.zero, new Vector2(72, 72));
-            r.pocketPip = Img("Fill", pocket, A("pocket"), Vector2.zero, new Vector2(70, 70));
-            r.pocketTick = Img("Ball", pocket, A("Ball"), Vector2.zero, new Vector2(44, 44));
+            Img("Icon", pill.rectTransform, S(NewUI + "timerbutton.png"), new Vector2(-50, 0), new Vector2(84, 84));
+            r.timerText = Txt("Text", pill.rectTransform, "30", new Vector2(50, 0), new Vector2(100, 100), 65, new Color32(0x00, 0x84, 0xF0, 255));
 
             r.left = Rotate("RotateLeft", r.hud, A("btn_left"), 0f);
             r.right = Rotate("RotateRight", r.hud, A("btn_right"), 1f);
@@ -398,7 +381,7 @@ namespace tmkoc.balldoormaze.EditorTools
             RectTransform rt = hit.rectTransform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(side, 0f);
             rt.anchoredPosition = new Vector2(side < .5f ? 10f : -10f, 0f);
-            Image pic = Img("Picture", rt, s, Vector2.zero, new Vector2(280, 164));
+            Image pic = Img("Picture", rt, s, Vector2.zero, new Vector2(200, 200));
             var b = hit.gameObject.AddComponent<RotateButton>();
             Bind(b, ("visual", pic.rectTransform));
             return b;
@@ -430,7 +413,7 @@ namespace tmkoc.balldoormaze.EditorTools
                 if (clip != null) a.clip = Clip(clip);
                 return a;
             }
-            Bind(r.soundManager, ("bgmSource", Source("BGMSource", "bgm_arcade.mp3", true, 0.45f)), ("sfxSource", Source("SFXSource", null, false, 1f)),
+            Bind(r.soundManager, ("bgmSource", Source("BGMSource", "bgm_garden.mp3", true, 0.45f)), ("sfxSource", Source("SFXSource", null, false, 1f)),
                 ("rollSource", Source("RollSource", "sfx_ball_roll.wav", true, 0f)));
             var so = new SerializedObject(r.soundManager);
             SerializedProperty list = so.FindProperty("sfxData");
@@ -446,7 +429,10 @@ namespace tmkoc.balldoormaze.EditorTools
         }
 
         // Still pictures the animated animals took over from (kept for the art scripts).
-        private static readonly string[] NotInGame = { "puppy", "duck", "Fox pup", "Goat lamb", "otter baby 1", "bear baby 1", "Deer fole" };
+        private static readonly string[] NotInGame = { "puppy", "duck", "Fox pup", "Goat lamb", "otter baby 1", "bear baby 1", "Deer fole",
+            "teddy", "boat", "toolbox", "door_frame", "door_leaf", "latch", "pen_back", "pen_front", "pen_gate", "card_lift", "lift_base", "lift_scissor", "lift_platform", "cushion",
+            "card_boat", "card_exit", "exit_left", "exit_right", "ui_circle", "ui_ring", "ui_rounded", "ui_triangle",
+            "gate", "shutter", "pocket", "padlock" };
 
         // Rig (folder and prefab in AnimatedAnimals) and its Animator states: stuck, calling for help in the intro, just freed, happy.
         private static readonly (string name, string prefab, string stuck, string call, string freed, string happy)[] AnimalStates =
@@ -454,9 +440,10 @@ namespace tmkoc.balldoormaze.EditorTools
             ("Dog", "Dog_Rig", "DogSadIdle", "DogBark", "DogHop", "DogHappy"),
             ("Cat", "Cat_Rig", "CatSadIdle", "CatMeow", "CatHop", "CatHappy"),
             ("Rabbit", "Rabbit", "RabbitSad", "", "RabbitHappy", "RabbitHappy"),
-            ("Duck", "Duck", "DuckIdle", "", "DuckJump", "DuckJump"),
+            ("Owl", "Owl", "OwlIdle", "", "OwlHeadTurn", "OwlHeadTurn"),
             ("Otter", "Otter", "OtterIdle", "", "OtterStandUp", "OtterStandUp"),
             ("Bear", "Bear", "BearIdle", "", "BearRoar", "BearRoar"),
+            ("Tiger", "Tiger_Rig", "TigerSadIdle", "", "TigerHappy", "TigerHappy"),
             ("Monkey", "Monkey", "MonkeySad", "", "MonkeyHappy", "MonkeyHappy"),
             ("Deer", "Deer", "DeerSad", "", "DeerHappy", "DeerHappy"),
             ("Elephant", "Elephant", "ElephantSad", "", "ElephantHappy", "ElephantHappy"),
@@ -560,6 +547,7 @@ namespace tmkoc.balldoormaze.EditorTools
         {
             (SoundManager.SfxType.Click, "sfx_button_click.mp3", 0.8f),
             (SoundManager.SfxType.WallTap, "sfx_bumper_knock.wav", 0.35f),
+            (SoundManager.SfxType.BarrierHit, "sfx_paddle_bounce.mp3", 0.6f),
             (SoundManager.SfxType.Switch, "sfx_floor_switch.mp3", 0.9f),
             (SoundManager.SfxType.Gate, "sfx_gate_sparkle.wav", 0.7f),
             (SoundManager.SfxType.Shutter, "sfx_lever_pull.mp3", 0.45f),
@@ -670,18 +658,12 @@ namespace tmkoc.balldoormaze.EditorTools
             BindArray(r.art, "sprites", sprites.ToArray());
 
             r.hudController = r.hud.gameObject.AddComponent<HUDController>();
-            Bind(r.hudController, ("goalsRoot", r.goals), ("pocketPip", r.pocketPip), ("pocketTick", r.pocketTick));
-            var hso = new SerializedObject(r.hudController);
-            SerializedProperty pips = hso.FindProperty("pips");
-            pips.arraySize = 3;
-            for (int i = 0; i < 3; i++)
-            {
-                pips.GetArrayElementAtIndex(i).FindPropertyRelative("root").objectReferenceValue = r.pipRoots[i];
-                pips.GetArrayElementAtIndex(i).FindPropertyRelative("fill").objectReferenceValue = r.pipFills[i];
-            }
-            hso.ApplyModifiedPropertiesWithoutUndo();
-
-            Bind(r.maze, ("boardRoot", r.board), ("ghostRoot", r.ghost), ("tray", r.tray), ("art", r.art), ("font", font));
+            Bind(r.hudController, ("timerText", r.timerText));
+            Bind(r.maze, ("boardRoot", r.board), ("ghostRoot", r.ghost), ("tray", r.tray), ("art", r.art));
+            var fx = new SerializedObject(r.maze);
+            foreach (var (field, file) in new[] { ("glow", "Glow"), ("twinkle", "4Star"), ("star", "Star"), ("ring", "CircleGlow"), ("puffs", "PuffCloud") })
+                fx.FindProperty("effectArt." + field).objectReferenceValue = SpriteAt("Assets/AssetKits/ParticleImage/Demo/Sprites/" + file + ".png");
+            fx.ApplyModifiedPropertiesWithoutUndo();
             Bind(r.rescueView, ("root", r.rescue), ("helper", r.helper), ("art", r.art), ("animals", r.animals));
             Bind(r.camera, ("playArea", r.playArea));
             Bind(r.tap, ("mission", r.mission));
@@ -695,7 +677,7 @@ namespace tmkoc.balldoormaze.EditorTools
             BindArray(tab, "scaleTargets", r.playArea);
             foreach (TextMeshProUGUI t in mainCanvas.GetComponentsInChildren<TextMeshProUGUI>(true)) t.font = font;
 
-            r.hand.gameObject.SetActive(false); r.ghost.gameObject.SetActive(false); r.tray.gameObject.SetActive(false); r.goals.SetActive(false);
+            r.hand.gameObject.SetActive(false); r.ghost.gameObject.SetActive(false); r.tray.gameObject.SetActive(false);
         }
 
         private static void ArrangeRoots()

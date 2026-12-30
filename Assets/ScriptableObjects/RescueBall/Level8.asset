@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad8f307326772594a9cb10c4ae836bde, type: 3}
   m_Name: Level8
   m_EditorClassIdentifier: 
-  title: Shutter Dash
-  objective: Roll over both switches, pass both shutters and reach the pocket.
-  tip: Use the little nooks to wait. Cross when the shutter is open.
-  rescue: 2
+  title: Free the Otter
+  objective: Roll over the yellow buttons, then into the hole with the flag to open
+    the otter's cage.
+  tip: Use the little nooks to wait. Cross when the moving gate is open.
   friend: Otter
   board: {fileID: 21300000, guid: ef3723be816d0ea4d93c0e389c357285, type: 3}
+  timeLimit: 60
   carve:
   - x0: 2
     y0: 2

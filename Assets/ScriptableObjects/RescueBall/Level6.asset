@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Level6
   m_EditorClassIdentifier: 
   title: Free the Kitten
-  objective: Roll over switches 1, 2 and 3 in order, then reach the pocket to lift
-    the cage.
-  tip: Follow the spiral inwards. Each switch opens the gate ahead.
-  rescue: 5
+  objective: Roll over the yellow buttons, then into the hole with the flag to open
+    the kitten's cage.
+  tip: Follow the spiral inwards. Each button opens the gate ahead.
   friend: Cat
   board: {fileID: 21300000, guid: 5e51ff423d9e2834d8f202094f1005f0, type: 3}
+  timeLimit: 60
   carve:
   - x0: 2
     y0: 2

@@ -3,14 +3,11 @@ using UnityEngine;
 
 namespace tmkoc.balldoormaze
 {
-    /// <summary>Which rescue plays beside the board.</summary>
-    public enum RescueKind { Door, Pen, Lift, Boat, Exit, Cage }
-
     [Serializable] public struct TileRect { public int x0, y0, x1, y1; }
     [Serializable] public struct TilePoint { public int x, y; }
-    /// <summary>A floor switch: opens gate (index, -1 = none) and starts shutter (index, -1 = none).</summary>
+    /// <summary>A tap button on the floor: rolling over it opens its barrier (index) and starts a moving barrier (index, -1 = none).</summary>
     [Serializable] public struct SwitchSpec { public int number, x, y, gate, shutter; }
-    /// <summary>A sliding shutter: open / closed seconds, cycling from the moment its switch is pressed.</summary>
+    /// <summary>A moving barrier: open / closed seconds, cycling from the moment its switch is pressed.</summary>
     [Serializable] public struct ShutterSpec { public int x, y; public float open, closed; }
 
     /// <summary>
@@ -23,10 +20,11 @@ namespace tmkoc.balldoormaze
         public string title;
         [TextArea] public string objective;
         [TextArea] public string tip;
-        public RescueKind rescue;
-        [Tooltip("Sprite name (art library) of the friend who is stuck.")]
+        [Tooltip("The animated animal in the cage (a name of AnimalStage).")]
         public string friend;
         public Sprite board;
+        [Tooltip("Seconds on the clock.")]
+        public float timeLimit = 60f;
 
         [Header("Maze")]
         public TileRect[] carve;

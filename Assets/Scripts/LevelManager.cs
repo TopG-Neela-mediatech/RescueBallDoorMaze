@@ -26,6 +26,8 @@ namespace tmkoc.balldoormaze
         public bool IsLastLevel => currentLevelIndex == levels.Length - 1;
         public LevelData CurrentLevelData => currentLevelData;
         public bool HasLevelStarted { get; private set; }
+        /// <summary>This level is being tried again after the time ran out.</summary>
+        public bool IsRetry { get; private set; }
 
         private void StartLevel()
         {
@@ -43,6 +45,7 @@ namespace tmkoc.balldoormaze
         {
             GameManager.Instance.OnLevelStart += OnLevelStart;
             GameManager.Instance.OnLevelWin += OnLevelWin;
+            GameManager.Instance.OnLevelLose += OnLevelLose;
 
             // No saved progress means a first launch, so play the opening story first.
             if (currentLevelIndex == 0 && storyController != null)
@@ -77,8 +80,10 @@ namespace tmkoc.balldoormaze
                 else FinishGame();
                 return;
             }
-            ShowWinPanel(LoadNextLevel);
+            ShowPanel(true, LoadNextLevel);
         }
+        // The time ran out: the shared retry pop-up starts the same level again. Nothing is saved.
+        private void OnLevelLose() => ShowPanel(false, RetryLevel);
         // All ten rescues done: inside the Playschool app the shared game-end panel pops up;
         // standalone shows the win panel, which wraps back to the first level.
         private void FinishGame()
@@ -88,7 +93,7 @@ namespace tmkoc.balldoormaze
             GameManager.Instance.SoundManager.StopBGM();
             GameOverEndPanel.Instance.AddTheListnerRetryGame();
 #else
-            ShowWinPanel(LoadNextLevel);
+            ShowPanel(true, LoadNextLevel);
 #endif
         }
 
@@ -100,9 +105,9 @@ namespace tmkoc.balldoormaze
             else if (winLosePanelFallbackPrefab != null) Instantiate(winLosePanelFallbackPrefab);
         }
 
-        // Inside the Playschool app the panel's Next button runs the logic. Outside it the same call is made and the
-        // next level also loads by itself after autoContinueDelay seconds. Either way the logic runs only once.
-        private void ShowWinPanel(Action next)
+        // Inside the Playschool app the panel's Next / Restart button runs the logic. Outside it the same call is made and the
+        // next level / retry also loads by itself after autoContinueDelay seconds. Either way the logic runs only once.
+        private void ShowPanel(bool win, Action next)
         {
             bool done = false;
             Action once = () => { if (done) return; done = true; next?.Invoke(); };
@@ -113,7 +118,7 @@ namespace tmkoc.balldoormaze
                 once();
                 return;
             }
-            panel.ShowNextLevelPopUp(once);
+            if (win) panel.ShowNextLevelPopUp(once); else panel.ShowRetryPopUp(once);
 #if !PLAYSCHOOL_MAIN
             StartCoroutine(AutoContinue(panel, () => done, once));
 #endif
@@ -150,9 +155,15 @@ namespace tmkoc.balldoormaze
 
         public void LoadNextLevel()
         {
+            IsRetry = false;
             currentLevelIndex++;
             // Only reached standalone after the last level (the app shows its game-end panel instead): start over.
             if (currentLevelIndex >= levels.Length) currentLevelIndex = 0;
+            RestartLevel();
+        }
+        public void RetryLevel()
+        {
+            IsRetry = true;
             RestartLevel();
         }
         // Restarts the current level index in place without reloading the scene.
@@ -171,6 +182,7 @@ namespace tmkoc.balldoormaze
             {
                 GameManager.Instance.OnLevelStart -= OnLevelStart;
                 GameManager.Instance.OnLevelWin -= OnLevelWin;
+                GameManager.Instance.OnLevelLose -= OnLevelLose;
             }
             if (storyController != null) storyController.OnStoryFinished -= OnStoryFinished;
         }

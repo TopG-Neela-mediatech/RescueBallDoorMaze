@@ -1,5 +1,5 @@
 """Reads the ten LEVELS out of RescueBallDoorMazeGDD/Rescue Ball.html -> Docs/Tools/levels.json (the one source for the board
-pictures (make_game_art.py) and the LevelData assets (Tools > Rescue Ball > Build Scene)). Only needed again if the HTML changes."""
+pictures (make_board_art.py) and the LevelData assets (Tools > Rescue Ball > Build Scene)). Only needed again if the HTML changes."""
 import json, os, re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 src = open(os.path.join(ROOT, "RescueBallDoorMazeGDD", "Rescue Ball.html"), encoding="utf-8").read()
@@ -22,9 +22,17 @@ FAIR_TIPS = {4: "Both ways lead to the pocket. Turn gently past the holes on the
              7: "Let the ball drop to the bottom row, then roll along it. The holes are higher up!",
              9: "In the last room, let the ball drop to the bottom row, then roll to the pocket.",
              10: "Spiral in, wait for the shutter, and keep to the bottom row at the end."}
-# The robot is the rescuer here, not the one who is trapped (the user's rule; the GDD has him behind the doors of levels 1 and 5).
-ANIMALS = {1: "Roll the ball into the pocket to release the monkey's door latch.", 5: "Complete the switch sequence, pass the shutter and reach the pocket to let the deer out."}
-for l in out: l["objective"] = ANIMALS.get(l["n"], l["objective"])
+# The user's rules: animated animals are trapped in the blue cage, the robot is the rescuer; yellow buttons open barriers, the winning hole has the flag.
+ANIMALS = ["Monkey", "Puppy", "Tiger", "Owl", "Deer", "Kitten", "Bunny", "Otter", "Bear", "Elephant"]
+for l, a in zip(out, ANIMALS):
+    n = len(l["switches"])
+    l["title"] = "Free the " + a
+    l["objective"] = ("Roll over the yellow button%s, then" % ("s" if n > 1 else "") if n else "Roll the ball") + " into the hole with the flag to open the %s's cage." % a.lower()
+FAIR_TIPS.update({1: "Hold a purple button to turn the maze. The ball rolls downhill!", 3: "Press the first button, go back to the fork, then find the other one.",
+                  4: "Both ways lead to the flag. Turn gently past the empty hole on the short way!",
+                  5: "Press both buttons. Wait for the moving gate to open, then roll through.", 6: "Follow the spiral inwards. Each button opens the gate ahead.",
+                  8: "Use the little nooks to wait. Cross when the moving gate is open.", 9: "In the last room, let the ball drop to the bottom row, then roll to the flag.",
+                  10: "Spiral in, wait for the moving gate, and keep to the bottom row at the end."})
 for l in out:
     if l["n"] in FAIR_HOLES:
         assert len(FAIR_HOLES[l["n"]]) == len(l["holes"]) or l["n"] == 9

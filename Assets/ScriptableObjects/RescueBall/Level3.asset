@@ -12,14 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad8f307326772594a9cb10c4ae836bde, type: 3}
   m_Name: Level3
   m_EditorClassIdentifier: 
-  title: Lower Teddy's Lift
-  objective: Roll over switches 1 and 2 in order, then reach the pocket to lower
-    Teddy.
-  tip: Roll over switch 1, go back to the fork, then find switch 2. Then head for
-    the pocket!
-  rescue: 2
-  friend: teddy
+  title: Free the Tiger
+  objective: Roll over the yellow buttons, then into the hole with the flag to open
+    the tiger's cage.
+  tip: Press the first button, go back to the fork, then find the other one.
+  friend: Tiger
   board: {fileID: 21300000, guid: d5627574450316541b85e484d7753fa4, type: 3}
+  timeLimit: 60
   carve:
   - x0: 2
     y0: 2

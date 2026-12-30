@@ -32,10 +32,12 @@ namespace tmkoc.balldoormaze
 
         #region Events
         public event Action OnLevelWin;
+        public event Action OnLevelLose;
         public event Action OnLevelStart;
         public event Action OnLevelReset;
         public void InvokeLevelStart() => OnLevelStart?.Invoke();
         public void InvokeLevelWin() => OnLevelWin?.Invoke();
+        public void InvokeLevelLose() => OnLevelLose?.Invoke();
         public void InvokeLevelReset() => OnLevelReset?.Invoke();
         #endregion
     }

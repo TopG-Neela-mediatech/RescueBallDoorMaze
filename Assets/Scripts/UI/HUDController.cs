@@ -1,52 +1,27 @@
-using DG.Tweening;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace tmkoc.balldoormaze
 {
     /// <summary>
-    /// Back button (left) and, on the levels with floor switches, the goal pill (right): switch 1, 2, (3), then the green pocket.
-    /// There are no lives and no timer (GDD). Positions are set by hand in the scene and never change at runtime.
+    /// Back button (left) and timer pill (right, the size and place of the lives pill in the other games). Positions are set by hand in the
+    /// scene and never change at runtime; the last seconds only turn the number red.
     /// </summary>
     public class HUDController : MonoBehaviour
     {
-        [SerializeField] private GameObject goalsRoot;
-        [SerializeField] private GoalPip[] pips;
-        [SerializeField] private Image pocketPip;
-        [SerializeField] private Image pocketTick;
-        [SerializeField] private Color waiting = new Color32(0xFF, 0xD2, 0x3F, 255);
-        [SerializeField] private Color done = new Color32(0x34, 0xD3, 0x7A, 255);
+        [SerializeField] private TMP_Text timerText;
+        [SerializeField] private float warnAtSeconds = 10f;
+        [SerializeField] private Color normal = new Color32(0x00, 0x84, 0xF0, 255);
+        [SerializeField] private Color warning = new Color32(226, 46, 52, 255);
+        private int shown = -1;
 
-        [System.Serializable] public class GoalPip { public GameObject root; public Image fill; }
-
-        /// <summary>Shows the pips for this level; the unused ones on the left are hidden, so the pocket always stays in place.</summary>
-        public void SetGoals(int switches)
+        public void ShowTime(float seconds)
         {
-            goalsRoot.SetActive(switches > 0);
-            for (int i = 0; i < pips.Length; i++)
-            {
-                pips[i].root.SetActive(i < switches);
-                pips[i].fill.color = waiting;
-            }
-            pocketTick.enabled = false;
-        }
-
-        public void SetSwitchDone(int index)
-        {
-            if (index < 0 || index >= pips.Length) return;
-            pips[index].fill.color = done;
-            Flash(pips[index].fill);
-        }
-
-        public void SetPocketDone() { pocketTick.enabled = true; Flash(pocketPip); }
-
-        // feedback = a colour flash only, the HUD never moves
-        private static void Flash(Image img)
-        {
-            Color c = img.color;
-            img.DOKill();
-            img.color = Color.white;
-            img.DOColor(c, 0.5f);
+            int whole = Mathf.CeilToInt(seconds);
+            if (whole == shown) return;
+            shown = whole;
+            timerText.text = whole.ToString();
+            timerText.color = whole <= warnAtSeconds ? warning : normal;
         }
     }
 }

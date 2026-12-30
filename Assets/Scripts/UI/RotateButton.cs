@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 
 namespace tmkoc.balldoormaze
 {
-    /// <summary>One of the two blue buttons: held = the board turns. Several fingers may hold it; it lets go when the last one lifts.</summary>
+    /// <summary>One of the two round buttons: held = the board turns. Several fingers may hold it; it lets go when the last one lifts.</summary>
     public class RotateButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
         [Tooltip("The picture that dips while held (a child, so the button's own place set in the scene never changes).")]

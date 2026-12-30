@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad8f307326772594a9cb10c4ae836bde, type: 3}
   m_Name: Level4
   m_EditorClassIdentifier: 
-  title: Launch the Toy Boat
-  objective: Reach the pocket to lower the duck's toy boat into the pool.
-  tip: Both ways lead to the pocket. Turn gently past the holes on the short way!
-  rescue: 3
-  friend: Duck
+  title: Free the Owl
+  objective: Roll the ball into the hole with the flag to open the owl's cage.
+  tip: Both ways lead to the flag. Turn gently past the empty hole on the short way!
+  friend: Owl
   board: {fileID: 21300000, guid: a0dedeca91e7e0847aaf1ff82c5d5467, type: 3}
+  timeLimit: 30
   carve:
   - x0: 2
     y0: 2

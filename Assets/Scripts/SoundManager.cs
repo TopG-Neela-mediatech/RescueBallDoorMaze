@@ -23,7 +23,7 @@ namespace tmkoc.balldoormaze
 
         public enum SfxType
         {
-            None, Click, WallTap, Switch, Gate, Shutter, Pocket, Fall, Reload, Mechanism, Latch, Cheer, Confetti
+            None, Click, WallTap, Switch, Gate, Shutter, Pocket, Fall, Reload, Mechanism, Latch, Cheer, Confetti, BarrierHit
         }
 
         [System.Serializable]
@@ -143,15 +143,21 @@ namespace tmkoc.balldoormaze
         // One merged line per level: the story beat + the objective. Never says a level number.
         public float PlayLevelIntro(int levelIndex) => Play(At(audioMapper.levelIntros, levelIndex));
 
-        // Wall taps, floor switches and opening gates have no voice: only SFX.
+        // Wall taps, keys and opening gates have no voice: only SFX.
         // The ball dropped into a hole (it comes back at the start).
         public float PlayFall() => fallThrottle.Due() ? PlayIfQuiet(audioMapper.fall) : -1f;
-        // The ball leans on a gate whose switch has not been pressed yet.
+        // The ball leans on a locked gate whose key has not been picked up yet.
         public float PlayGateClosed() => IsVoicePlaying ? -1f : gateThrottle.Due() ? PlayRandom(audioMapper.gateClosed) : -1f;
         // The ball waits at a shut shutter.
         public float PlayShutterWait() => IsVoicePlaying ? -1f : shutterThrottle.Due() ? PlayRandom(audioMapper.shutterWait) : -1f;
+        // The time ran out (the retry pop-up follows).
+        public float PlayTimeUp() { StopVoice(); return PlayRandom(audioMapper.timeUp); }
         // The ball is in the pocket and the rescue starts.
         public float PlayLevelWin() { StopVoice(); return PlayRandom(audioMapper.levelWin); }
+        // The animal is free: one line per level that names it. Follows the short cheer.
+        public float PlayLevelOutro(int levelIndex) => Play(At(audioMapper.levelOutros, levelIndex));
+        // Must-do steps of level 1: 0 = right button, 1 = left button, 2 = done, free play.
+        public float PlayTutorial(int step) => Play(At(audioMapper.tutorial, step));
         // No touch for ~10 s (shown with the hand hint).
         public float PlayIdle() => idleThrottle.Due() ? PlayIfQuiet(audioMapper.idle) : -1f;
         #endregion
@@ -160,14 +166,18 @@ namespace tmkoc.balldoormaze
     [System.Serializable]
     public class AudioMapper
     {
-        public string[] introSlides = { "slide1", "slide2", "slide3" };
+        public string[] introSlides = { "slide1", "slide2" };
         public string[] outroSlides = { "outro1" };
         public string[] levelIntros = { "levelintro1", "levelintro2", "levelintro3", "levelintro4", "levelintro5",
                                         "levelintro6", "levelintro7", "levelintro8", "levelintro9", "levelintro10" };
+        public string[] levelOutros = { "leveloutro1", "leveloutro2", "leveloutro3", "leveloutro4", "leveloutro5",
+                                        "leveloutro6", "leveloutro7", "leveloutro8", "leveloutro9", "leveloutro10" };
+        public string[] tutorial = { "tutorial1", "tutorial2", "tutorial3" };
         public string[] fall = { "fall1", "fall2", "fall3", "fall4" };
         public string[] gateClosed = { "gateclosed1", "gateclosed2" };
         public string[] shutterWait = { "shutterwait1", "shutterwait2" };
         public string[] levelWin = { "levelwin1", "levelwin2", "levelwin3", "levelwin4" };
-        public string[] idle = { "idle1", "idle2", "idle3" };
+        public string[] timeUp = { "timeup1", "timeup2", "timeup3" };
+        public string[] idle = { "idle1", "idle2", "idle3", "idle4" };
     }
 }

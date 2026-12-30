@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad8f307326772594a9cb10c4ae836bde, type: 3}
   m_Name: Level9
   m_EditorClassIdentifier: 
-  title: Bear's Boat
-  objective: Open both gates, pass the shutter and cross the room of holes to the
-    pocket.
-  tip: In the last room, let the ball drop to the bottom row, then roll to the pocket.
-  rescue: 3
+  title: Free the Bear
+  objective: Roll over the yellow buttons, then into the hole with the flag to open
+    the bear's cage.
+  tip: In the last room, let the ball drop to the bottom row, then roll to the flag.
   friend: Bear
   board: {fileID: 21300000, guid: 5cb0c84d712684245a148d5199ccb9f1, type: 3}
+  timeLimit: 60
   carve:
   - x0: 2
     y0: 2

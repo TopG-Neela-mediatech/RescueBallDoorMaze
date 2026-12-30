@@ -5,9 +5,11 @@ using UnityEngine;
 namespace tmkoc.balldoormaze
 {
     /// <summary>
-    /// Level 1 tutorial and the idle tutorial: the hand presses a blue button and ONE faint copy of the board turns out from behind the
+    /// Level 1 tutorial and the idle tutorial: the hand presses a round button and ONE faint copy of the board turns out from behind the
     /// real one to that side, then the other button and the other side, then the ghost fades and it repeats. The first side is always the
     /// one that rolls the ball the right way from where it is now. Hides on the first touch, shows again after idleSeconds.
+    /// Level 1 first has two steps the child has to do (BeginGuided): hold the right button until the ball rolled down, then the left one.
+    /// Only the button of the step works, the maze stops at guideDegrees, and the clock waits until both are done.
     /// </summary>
     public class TutorialController : MonoBehaviour
     {
@@ -20,6 +22,17 @@ namespace tmkoc.balldoormaze
         [SerializeField, Range(0f, 1f)] private float ghostAlpha = 0.5f;
 
         [SerializeField] private float handTilt = 68f;
+
+        [Header("Must-do steps of level 1")]
+        [SerializeField] private float guideDegrees = 32f;
+        [SerializeField] private float handBackAfter = 1.2f, sayAgainAfter = 8f;
+
+        private int step = -1;          // 0 = right button, 1 = left button, -1 = free play
+        private float lastHeld, nextSay;
+        /// <summary>Level 1: a step the child has to do is waiting.</summary>
+        public bool Guiding => step >= 0;
+        /// <summary>The only button that works now: 1 right, -1 left.</summary>
+        public int GuideDirection => step == 0 ? 1 : -1;
 
         private Vector3 face = Vector3.one;
         private CanvasGroup handGroup;
@@ -42,11 +55,46 @@ namespace tmkoc.balldoormaze
             lastTouch = Time.time;
             if (showNow) Show(false);
         }
-        public void StopAll() { watching = false; Hide(); }
-        public void NotifyTouch() { lastTouch = Time.time; if (showing) Hide(); }
+        /// <summary>Level 1: the child does both steps before the free play and the clock start.</summary>
+        public void BeginGuided() { watching = false; StartStep(0); }
+        public void StopAll() { watching = false; step = -1; Hide(); }
+
+        private void StartStep(int s)
+        {
+            step = s;
+            nextSay = 0f;
+            lastHeld = Time.time;
+            if (showing) Hide();
+            Show(false);
+        }
+        /// <summary>How far the board may turn (degrees) with the button of this step: it stops there and never turns too far.</summary>
+        public float GuideLimit => GuideDirection * guideDegrees;
+
+        // The hand waits while the child holds the button, and comes back when it lets go too early.
+        private void UpdateGuide()
+        {
+            MazeSim.State s = mission.State;
+            if (s == null || !mission.CanPlay) return;
+            SoundManager snd = GameManager.Instance.SoundManager;
+            if (Time.time >= nextSay && !snd.IsVoicePlaying) { snd.PlayTutorial(step); nextSay = Time.time + sayAgainAfter; }
+            if (mission.Turning) { lastHeld = Time.time; if (showing) Hide(); }
+            else if (!showing && Time.time - lastHeld >= handBackAfter) Show(false);
+
+            float turned = s.angle * Mathf.Rad2Deg;
+            if (step == 0 && s.pos.y > MazeSim.Centre(mission.Sim.level.goal).y - 30f) StartStep(1);   // the ball is down in the lower path
+            else if (step == 1 && turned < -8f)
+            {
+                step = -1;
+                snd.PlayTutorial(2);
+                Begin(false);
+                mission.GuideDone();
+            }
+        }
+        public void NotifyTouch() { if (Guiding) return; lastTouch = Time.time; if (showing) Hide(); }
 
         private void Update()
         {
+            if (Guiding) { UpdateGuide(); return; }
             if (!watching || showing) return;
             if (!mission.CanPlay) { lastTouch = Time.time; return; }
             if (Time.time - lastTouch >= idleSeconds) Show(true);
@@ -77,6 +125,7 @@ namespace tmkoc.balldoormaze
         {
             while (true)
             {
+                if (Guiding) { yield return Side(GuideDirection); yield return new WaitForSeconds(.3f); continue; }
                 int first = mission.Sim.HelpfulTurn(mission.State);
                 yield return Side(first);
                 yield return Side(-first);

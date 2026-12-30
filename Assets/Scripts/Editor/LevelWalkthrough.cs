@@ -15,7 +15,8 @@ namespace tmkoc.balldoormaze.EditorTools
     {
         private const string Flag = "RB_WalkthroughRun";
         private static readonly StringBuilder Log = new StringBuilder();
-        private static bool running;
+        private static bool running, guided;
+        private static float guideAt;
         private static int won, last = -1, errors, still;
         private static double levelStart;
         private static List<int> plan;
@@ -125,6 +126,19 @@ namespace tmkoc.balldoormaze.EditorTools
                 if (shot >= 0 && shot < WinShots.Length && Time.time - wonAt >= WinShots[shot]) { Shoot($"L{idx + 1:00}_2win{shot}"); shot++; }
             }
             if (!m.CanPlay) { m.TestHold = 0; plan = null; still = 0; return; }
+
+            if (m.Tutorial.Guiding)   // level 1: the wrong button first (must do nothing), then the right one
+            {
+                if (guideAt == 0f) guideAt = Time.time;
+                bool wrong = Time.time - guideAt < 1.5f;
+                m.TestHold = wrong ? -m.Tutorial.GuideDirection : m.Tutorial.GuideDirection;
+                if (wrong && m.State.angle != 0f) { errors++; Log.AppendLine("  the wrong button turned the board"); }
+                if (m.ClockRunning) { errors++; Log.AppendLine("  the clock runs during the tutorial"); }
+                if (!wrong && Time.time - guideAt > .6f && shot == 0) Shoot("L01_1guide" + m.Tutorial.GuideDirection);
+                guided = true;
+                return;
+            }
+            if (guided) { guided = false; guideAt = 0f; Log.AppendLine($"  tutorial steps done, clock {(m.ClockRunning ? "started" : "NOT started")} at {m.TimeLeft:0.0}"); if (!m.ClockRunning) errors++; }
 
             if (plan == null || plan.Count == 0)
             {

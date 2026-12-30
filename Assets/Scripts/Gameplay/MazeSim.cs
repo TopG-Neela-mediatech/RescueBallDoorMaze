@@ -13,22 +13,25 @@ namespace tmkoc.balldoormaze
         public const float Tile = 40f, BallRadius = 12f, Step = 1f / 240f;
         public const int Grid = 13;
         private const float Gravity = 520f, Damp = 0.8f, MaxSpeed = 250f, Bounce = 0.2f;
-        public const float GateDelay = 0.5f, GateTime = 0.6f;
+        public const float GateDelay = 0.2f, GateTime = 0.6f;
 
         public class State
         {
             public Vector2 pos, vel;
             public float angle, time;
             public float[] switchAt, gateAt, shutterAt;   // time each was pressed / starts to open / starts to cycle, -1 = not yet
+            public float[] gap;   // how far each sliding door stands open: 0 = shut, 1 = open
             public bool won, fell;
             public float fallTime, impact;
             public int fallHole = -1;
+            public Vector2 impactAt, impactAway;          // where the hardest knock was, and the way back from it
+            public float barHit; public Vector2 barAt, barAway; public Vector2Int barTile;   // the same for a shut barrier
             public int newSwitch = -1, newGate = -1, bumpedGate = -1;   // events, cleared by the reader
 
             public State Clone()
             {
                 var s = (State)MemberwiseClone();
-                s.switchAt = (float[])switchAt.Clone(); s.gateAt = (float[])gateAt.Clone(); s.shutterAt = (float[])shutterAt.Clone();
+                s.switchAt = (float[])switchAt.Clone(); s.gateAt = (float[])gateAt.Clone(); s.shutterAt = (float[])shutterAt.Clone(); s.gap = (float[])gap.Clone();
                 return s;
             }
         }
@@ -51,20 +54,31 @@ namespace tmkoc.balldoormaze
 
         public State NewState()
         {
-            float[] Fill(int n) { var a = new float[n]; for (int i = 0; i < n; i++) a[i] = -1f; return a; }
-            return new State { pos = Centre(level.start), switchAt = Fill(level.switches.Length), gateAt = Fill(level.gates.Length), shutterAt = Fill(level.shutters.Length) };
+            float[] Fill(int n, float v = -1f) { var a = new float[n]; for (int i = 0; i < n; i++) a[i] = v; return a; }
+            return new State { pos = Centre(level.start), switchAt = Fill(level.switches.Length), gateAt = Fill(level.gates.Length), shutterAt = Fill(level.shutters.Length), gap = Fill(level.shutters.Length, 1f) };
         }
 
-        /// <summary>0 = shut, 1 = open. A shutter that has not been started stays open.</summary>
-        public float ShutterOpen(State s, int k)
+        /// <summary>0 = shut, 1 = open. A sliding door that has not been started stays open.</summary>
+        public float ShutterOpen(State s, int k) => s.gap[k];
+
+        // The gap between the two halves is 34 wide when open and the ball is 24, so it fits from 0.71 on.
+        private const float BallFits = 0.75f, DoorSpeed = 2f;
+        private void MoveShutters(State s, float dt)
         {
-            if (s.shutterAt[k] < 0f || s.time < s.shutterAt[k]) return 1f;
-            ShutterSpec sh = level.shutters[k];
-            float u = (s.time - s.shutterAt[k]) % (sh.open + sh.closed);
-            if (u >= sh.open) return 0f;
-            // the first opening is already open: only later cycles slide open
-            float opening = s.time - s.shutterAt[k] < sh.open ? 1f : u / 0.5f;
-            return Mathf.Clamp01(Mathf.Min(1f, Mathf.Min(opening, (sh.open - u) / 0.5f)));
+            for (int k = 0; k < level.shutters.Length; k++)
+            {
+                ShutterSpec sh = level.shutters[k];
+                bool open = s.shutterAt[k] < 0f || s.time < s.shutterAt[k] || (s.time - s.shutterAt[k]) % (sh.open + sh.closed) < sh.open - 1f / DoorSpeed;
+                if (!open && s.gap[k] >= BallFits)
+                {
+                    // like a lift door: while the ball is between the bars it waits, it never shuts on the ball
+                    const float along = BarrierDepth / 2 + BallRadius - 0.01f, across = Tile / 2 + BallRadius - 0.01f;
+                    Vector2 d = s.pos - Centre(sh.x, sh.y);
+                    if (!Vertical(sh.x, sh.y)) d = new Vector2(d.y, d.x);
+                    if (Mathf.Abs(d.y) < along && Mathf.Abs(d.x) < across) continue;
+                }
+                s.gap[k] = Mathf.MoveTowards(s.gap[k], open ? 1f : 0f, DoorSpeed * dt);
+            }
         }
         /// <summary>Seconds until a running, open shutter closes (big when it is not running).</summary>
         public float ShutterClosesIn(State s, int k)
@@ -76,40 +90,43 @@ namespace tmkoc.balldoormaze
         }
         public float GateOpen(State s, int k) => s.gateAt[k] < 0f ? 0f : Mathf.Clamp01((s.time - s.gateAt[k]) / GateTime);
 
-        private bool Blocked(State s, int x, int y)
+        /// <summary>The way through a barrier runs up / down (the bar lies across it).</summary>
+        public bool Vertical(int x, int y) => !IsWall(x, y - 1) || !IsWall(x, y + 1);
+        /// <summary>Thickness of the bars of the barriers, exactly as drawn.</summary>
+        public const float BarrierDepth = 16f;
+
+        // What stops the ball on a tile: a whole wall tile, or the thin bar of a barrier across its middle.
+        private bool Blocked(State s, int x, int y, out Vector2 half)
         {
+            half = new Vector2(Tile / 2, Tile / 2);
             if (IsWall(x, y)) return true;
+            bool bar = false;
             for (int k = 0; k < level.gates.Length; k++)
-                if (level.gates[k].x == x && level.gates[k].y == y && !(s.gateAt[k] >= 0f && s.time >= s.gateAt[k] + GateTime)) return true;
+                if (level.gates[k].x == x && level.gates[k].y == y && !(s.gateAt[k] >= 0f && s.time >= s.gateAt[k] + GateTime)) bar = true;
             for (int k = 0; k < level.shutters.Length; k++)
-            {
-                ShutterSpec sh = level.shutters[k];
-                if (sh.x != x || sh.y != y || ShutterOpen(s, k) >= 0.5f) continue;
-                // never shuts on top of the ball
-                Vector2 d = s.pos - Centre(x, y);
-                if (!(Mathf.Abs(d.x) < Tile / 2 + BallRadius && Mathf.Abs(d.y) < Tile / 2 + BallRadius)) return true;
-            }
-            return false;
+                if (level.shutters[k].x == x && level.shutters[k].y == y && s.gap[k] < BallFits) bar = true;   // solid until the ball really fits through the gap you see
+            if (!bar) return false;
+            half = Vertical(x, y) ? new Vector2(Tile / 2, BarrierDepth / 2) : new Vector2(BarrierDepth / 2, Tile / 2);
+            return true;
         }
 
-        private static bool PushOut(State s, Vector2 c)
+        private static bool PushOut(State s, Vector2 c, Vector2 h, out float hit, out Vector2 near, out Vector2 n)
         {
-            const float h = Tile / 2;
-            var near = new Vector2(Mathf.Clamp(s.pos.x, c.x - h, c.x + h), Mathf.Clamp(s.pos.y, c.y - h, c.y + h));
+            hit = 0f; n = Vector2.zero;
+            near = new Vector2(Mathf.Clamp(s.pos.x, c.x - h.x, c.x + h.x), Mathf.Clamp(s.pos.y, c.y - h.y, c.y + h.y));
             Vector2 d = s.pos - near;
             float dist = d.magnitude, pen;
             if (dist >= BallRadius) return false;
-            Vector2 n;
             if (dist > 1e-5f) { n = d / dist; pen = BallRadius - dist; }
             else
             {
-                float ox = h - Mathf.Abs(s.pos.x - c.x), oy = h - Mathf.Abs(s.pos.y - c.y);
+                float ox = h.x - Mathf.Abs(s.pos.x - c.x), oy = h.y - Mathf.Abs(s.pos.y - c.y);
                 if (ox < oy) { n = new Vector2(s.pos.x < c.x ? -1 : 1, 0); pen = ox + BallRadius; }
                 else { n = new Vector2(0, s.pos.y < c.y ? -1 : 1); pen = oy + BallRadius; }
             }
             s.pos += n * pen;
             float vn = Vector2.Dot(s.vel, n);
-            if (vn < 0f) { s.vel -= (1f + Bounce) * vn * n; s.impact = Mathf.Max(s.impact, -vn); }
+            if (vn < 0f) { s.vel -= (1f + Bounce) * vn * n; hit = -vn; }
             return true;
         }
 
@@ -118,6 +135,7 @@ namespace tmkoc.balldoormaze
             if (s.won) return;
             s.time += dt;
             if (s.fell) { s.fallTime += dt; return; }
+            MoveShutters(s, dt);
             s.vel += new Vector2(Mathf.Sin(s.angle), Mathf.Cos(s.angle)) * (Gravity * dt);
             s.vel *= Mathf.Exp(-Damp * dt);
             Vector2 goal = Centre(level.goal), toGoal = goal - s.pos;
@@ -130,8 +148,13 @@ namespace tmkoc.balldoormaze
             Vector2Int t = TileAt(s.pos);
             for (int y = t.y - 1; y <= t.y + 1; y++)
                 for (int x = t.x - 1; x <= t.x + 1; x++)
-                    if (Blocked(s, x, y) && PushOut(s, Centre(x, y)) && !IsWall(x, y))
-                        for (int k = 0; k < level.gates.Length; k++) if (level.gates[k].x == x && level.gates[k].y == y && s.gateAt[k] < 0f) s.bumpedGate = k;
+                {
+                    if (!Blocked(s, x, y, out Vector2 half) || !PushOut(s, Centre(x, y), half, out float hit, out Vector2 at, out Vector2 away)) continue;
+                    if (hit > s.impact) { s.impact = hit; s.impactAt = at; s.impactAway = away; }
+                    if (IsWall(x, y)) continue;
+                    if (hit > s.barHit) { s.barHit = hit; s.barAt = at; s.barAway = away; s.barTile = new Vector2Int(x, y); }
+                    for (int k = 0; k < level.gates.Length; k++) if (level.gates[k].x == x && level.gates[k].y == y && s.gateAt[k] < 0f) s.bumpedGate = k;
+                }
 
             for (int i = 0; i < level.switches.Length; i++)
             {

@@ -15,7 +15,7 @@ MonoBehaviour:
   slides:
   - backgroundSprite: {fileID: 21300000, guid: e0ddde8c3d2c1334f808ef9b8079740c, type: 3}
     foregroundSprite: {fileID: 21300000, guid: a351367a847a3e24290efe0aff88377e, type: 3}
-    captionText: Hooray! All our friends are free! You are a Rescue Ball Champion!
+    captionText: Hooray! All the animals are free! You are a super helper!
     displayDuration: 4.5
     transitionIn: 0
     transitionOut: 1

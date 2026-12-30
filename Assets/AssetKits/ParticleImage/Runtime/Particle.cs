@@ -481,7 +481,7 @@ namespace AssetKits.ParticleImage {
                 
                 _source.particleTrailRenderer.UpdateMeshData(trailVertices, trailTriangles, trailColors);
                 
-                if (_time >= _trailPoints[0].time+_source.trailLifetime)
+                if (_trailPoints.Count > 1 && _time >= _trailPoints[0].time+_source.trailLifetime)   // the last point stays: an empty list threw every frame after a long frame
                 {
                     _trailPoints.RemoveAt(0);
                     lastTrailPoint = _trailPoints[0].point;

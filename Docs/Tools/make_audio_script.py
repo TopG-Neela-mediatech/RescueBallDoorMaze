@@ -13,43 +13,62 @@ MD = os.path.join(ROOT, "AudioXL", NAME + " - Audio Script.md")
 A = "rescueball"
 
 ROWS = [
-    "## Opening story (first launch only; 3 slides; the captions in the builder's BuildStory() are the same text)",
-    ("Oh no! The little monkey is stuck behind the door! Let's help Robot save it!", "Excited", "slide1"),
-    ("Roll the red ball into the green pocket, and the door will open!", "Encouraging", "slide2"),
-    ("Hold a blue button to turn the maze. The ball always rolls down!", "Informative", "slide3"),
-    "## Level intros (one pattern, about the same length: ~23 words, assumed ~7.5 s; the intro camera is timed to it: 1) \"Oh no, X is stuck ...!\" zoom on the friend, 2) \"Turn the maze and roll the ball ...\" pan to the green pocket, then to the ball, 3) \"... to free X!\" back to the full view. Never a level number; always ONE friend)",
-    ("Oh no, the little monkey is stuck behind the door! Turn the maze and roll the ball into the green pocket to open it!", "Encouraging", "levelintro1"),
-    ("Oh no, the little puppy is stuck in the pen! Turn the maze and roll the ball into the green pocket to free it!", "Encouraging", "levelintro2"),
-    ("Oh no, Teddy is stuck up on the lift! Roll the ball over button one, then button two, then into the green pocket!", "Encouraging", "levelintro3"),
-    ("Oh no, the little duck's boat is stuck! Roll the ball past the dark holes and into the green pocket to help it float!", "Encouraging", "levelintro4"),
-    ("Oh no, the little deer is locked in! Roll the ball over the buttons, past the sliding door, and into the green pocket!", "Encouraging", "levelintro5"),
-    ("Oh no, the little kitten is stuck in a cage! Roll the ball over one, two and three, then into the green pocket!", "Encouraging", "levelintro6"),
-    ("Oh no, the little bunny is stuck in the pen! Roll the ball over the button, past the holes, and into the green pocket!", "Encouraging", "levelintro7"),
-    ("Oh no, our otter friend is stuck up on the lift! Roll the ball past the sliding doors and into the green pocket!", "Encouraging", "levelintro8"),
-    ("Oh no, our bear friend's boat is stuck! Roll the ball over the buttons, past the holes, and into the green pocket!", "Encouraging", "levelintro9"),
-    ("Oh no, the little elephant is locked in! Roll the ball over one, two and three, then into the green pocket!", "Encouraging", "levelintro10"),
+    "## Opening story (first launch only; 2 slides; the captions in the builder's BuildStory() are the same text)",
+    ("Oh no! The animals are stuck in cages! Let's help Robot save them!", "Excited", "slide1"),
+    ("Turn the maze. Roll the ball to the flag to open each cage!", "Encouraging", "slide2"),
+    "## Level intros (one pattern, about the same length: ~20 words in short sentences, assumed ~7.5 s; the intro camera is timed to it: 1) \"Oh no, X is stuck!\" zoom on the friend, 2) what to do: pan to the hole with the flag, then to the ball, 3) \"... to the flag!\" back to the full view. Never a level number; always ONE friend)",
+    ("Oh no, the little monkey is stuck! Turn the maze. Roll the ball to the flag, and the cage will open!", "Encouraging", "levelintro1"),
+    ("Oh no, the little puppy is stuck! Turn the maze. Roll the ball to the flag, and set the puppy free!", "Encouraging", "levelintro2"),
+    ("Oh no, the tiger is stuck! Roll over the yellow buttons to open the gates. Then roll to the flag!", "Encouraging", "levelintro3"),
+    ("Oh no, the little owl is stuck! Be careful of the empty holes. Roll the ball to the flag to free it!", "Encouraging", "levelintro4"),
+    ("Oh no, the little deer is stuck! Press the yellow buttons. Wait for the moving gate. Then roll to the flag!", "Encouraging", "levelintro5"),
+    ("Oh no, the little kitten is stuck! Press all the yellow buttons to open the gates. Then roll to the flag!", "Encouraging", "levelintro6"),
+    ("Oh no, the little bunny is stuck! Press the yellow button. Be careful of the empty holes. Then roll to the flag!", "Encouraging", "levelintro7"),
+    ("Oh no, the otter is stuck! Press the yellow buttons. Wait for the moving gates. Then roll to the flag!", "Encouraging", "levelintro8"),
+    ("Oh no, the bear is stuck! Press the yellow buttons. Be careful of the empty holes. Then roll to the flag!", "Encouraging", "levelintro9"),
+    ("Oh no, the little elephant is stuck! Press all the yellow buttons to open the gates. Then roll to the flag!", "Encouraging", "levelintro10"),
+    "## Must-do tutorial of the first maze (only the shown button works; the line repeats every 8 s until the child does it)",
+    ("Press and hold this purple button to turn the maze!", "Informative", "tutorial1"),
+    ("Great! Now hold the other button!", "Encouraging", "tutorial2"),
+    ("You did it! Now roll the ball to the flag!", "Cheerful", "tutorial3"),
     "## Ball fell into a hole (it drops into the tray, then a new try starts) - one picked at random, never within 8 s",
     ("Oops! The ball fell down. Let's try again!", "Encouraging", "fall1"),
-    ("That's okay! Roll around the dark hole.", "Encouraging", "fall2"),
+    ("That's okay! Look for the hole with the flag.", "Encouraging", "fall2"),
     ("Uh-oh! So close. You can do it!", "Encouraging", "fall3"),
     ("Here comes the ball again! Turn the maze slowly.", "Encouraging", "fall4"),
-    "## Ball waits at a closed gate (its button is not pressed yet) - one picked at random, at most every 15 s",
+    "## Ball waits at a closed barrier (its button is not pressed yet) - one picked at random, at most every 15 s",
     ("The gate is closed. Roll over the yellow button first!", "Informative", "gateclosed1"),
     ("Let's find the yellow button to open this gate!", "Informative", "gateclosed2"),
-    "## Ball waits at a closed sliding door - one picked at random, at most every 15 s",
-    ("Wait for the sliding door... it will open soon!", "Informative", "shutterwait1"),
-    ("The door opens and closes. Get ready to roll!", "Encouraging", "shutterwait2"),
-    "## Level won (as the rescue starts) - one picked at random",
-    ("Yay! You set our friend free!", "Excited", "levelwin1"),
-    ("Hooray! The ball is in! Our friend is free!", "Excited", "levelwin2"),
-    ("Woo-hoo! Super rolling, super rescue!", "Excited", "levelwin3"),
-    ("Yay! Our friend is safe and happy!", "Cheerful", "levelwin4"),
+    "## Ball waits at a closed moving barrier - one picked at random, at most every 15 s",
+    ("Wait for the gate... it will open soon!", "Informative", "shutterwait1"),
+    ("The gate opens and closes. Get ready to roll!", "Encouraging", "shutterwait2"),
+    "## Time is up (the retry pop-up follows and the same maze starts again) - one picked at random, never scolding",
+    ("Time is up! Let's try again!", "Encouraging", "timeup1"),
+    ("So close! Try again, you can do it!", "Encouraging", "timeup2"),
+    ("Good try! Let's try one more time!", "Cheerful", "timeup3"),
+    "## Level won (a short cheer as the lid lifts, about 1.5 s; the level outro follows) - one picked at random",
+    ("Yay! You did it!", "Excited", "levelwin1"),
+    ("Hooray! The ball is in!", "Excited", "levelwin2"),
+    ("Woo-hoo! Super rolling!", "Excited", "levelwin3"),
+    ("Wow! Look, the cage opens!", "Cheerful", "levelwin4"),
+    "## Level outros (the cage is open and the animal jumps for joy; one line per level, right after the short cheer) - never a level number",
+    ("The little monkey is free! Great job!", "Excited", "leveloutro1"),
+    ("The little puppy is free! Woof, woof! Thank you!", "Excited", "leveloutro2"),
+    ("The tiger is free! You are so brave!", "Excited", "leveloutro3"),
+    ("The little owl is free! Well done!", "Excited", "leveloutro4"),
+    ("The little deer is free! What a good helper you are!", "Excited", "leveloutro5"),
+    ("The little kitten is free! Meow! Thank you!", "Excited", "leveloutro6"),
+    ("The little bunny is free! Hop, hop, hooray!", "Excited", "leveloutro7"),
+    ("The otter is free! You did it!", "Excited", "leveloutro8"),
+    ("The bear is free! That was super!", "Excited", "leveloutro9"),
+    ("The little elephant is free! You saved all the animals!", "Excited", "leveloutro10"),
     "## Idle (no touch for about 10 s; plays with the hand hint) - one picked at random, at most every 15 s",
-    ("Hold a blue button to turn the maze!", "Encouraging", "idle1"),
-    ("Let's play! Turn the maze and roll the red ball!", "Cheerful", "idle2"),
-    ("Can you roll the ball to the green pocket?", "Cheerful", "idle3"),
+    ("Hold a purple button to turn the maze!", "Encouraging", "idle1"),
+    ("Let's play! Turn the maze and roll the ball!", "Cheerful", "idle2"),
+    ("Can you roll the ball to the flag?", "Cheerful", "idle3"),
+    ("Robot needs your help! Press a purple button!", "Encouraging", "idle4"),
     "## Ending story (after the last rescue; the slide caption in the builder's BuildOutro() is the same text)",
-    ("Hooray! All our friends are free! You are a Rescue Ball Champion!", "Excited", "outro1"),
+    ("Hooray! All the animals are free! You are a super helper!", "Excited", "outro1"),
 ]
 
 entries = [r for r in ROWS if isinstance(r, tuple)]
@@ -98,7 +117,7 @@ print("story captions OK")
 BEGIN, END = "<!-- voice-script:begin -->", "<!-- voice-script:end -->"
 parts = [BEGIN, "", "## 2. Voice-over script", "",
          "Voice direction: a warm, cheerful big-sister / big-brother narrator for ages 3-6. Smiling, clear and slow, short lines. "
-         "Never scolding: falls are always encouraging. No line says a level number.", ""]
+         "Never scolding: falls and time-ups are always encouraging. No line says a level number.", ""]
 for r in ROWS:
     if isinstance(r, str):
         parts += ["", "### " + r[3:], "", "| Key | Line | Emotion |", "|---|---|---|"]
@@ -110,7 +129,7 @@ block = "\n".join(parts)
 md = open(MD, encoding="utf-8").read()
 md = md[:md.index(BEGIN)] + block + md[md.index(END) + len(END):]
 clip_block = "```\n" + "\n".join(keys) + "\n```"
-md = re.sub(r"(<!-- clips:begin -->\n).*?(\n<!-- clips:end -->)", lambda m: m.group(1) + clip_block + m.group(2), md, flags=re.S)
+md = re.sub(r"(<!-- clips:begin -->\n).*?(<!-- clips:end -->)", lambda m: m.group(1) + clip_block + "\n" + m.group(2), md, flags=re.S)
 md = md.replace("{{COUNT}}", str(len(keys)))
 open(MD, "w", encoding="utf-8").write(md)
 print("md tables ->", MD)
