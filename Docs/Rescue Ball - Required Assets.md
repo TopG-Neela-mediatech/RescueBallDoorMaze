@@ -20,7 +20,8 @@ The game's look comes from the server folder `RescueBallDoorMaze/Assets`. `board
 | Timer icon | shared `NewUI/timerbutton.png` | no |
 | `tray` | server, `Robot Rescue Magnetic Grab/Assets_RobotRescue/robot platform.png` | no |
 | Monkey, Dog, Tiger, Owl, Deer, Cat, Rabbit, Otter, Bear, Elephant (`Assets/ImportedAssets/AnimatedAnimals`) | Asset Library `CharactersAnimation_Packages` (rigs + Animator states) | optional: sad states for duck, otter and bear |
-| `Story/story_1` - `story_2`, `Story/outro_1` | put together from the art above + stills of the animated animals and robot | yes: drawn story panels, 1077 x 622 |
+| `Story/story_1`, `story_2` | the drawn storyboard slides (server `RescueBallDoorMaze/Assets/Storyboard`), with a white frame | no |
+| `Story/outro_1` | put together from the game art + stills of the animated animals | yes: a drawn ending slide, 1920 x 1080 |
 
 One animated animal per level, always in the blue cage of Bounce To The Rescue: monkey, puppy, tiger, owl, deer, kitten, bunny, otter, bear,
 elephant. The robot is the rescuer and is never trapped. This differs from the GDD (robot, puppy, teddy, duck behind a door, pen, lift and boat).

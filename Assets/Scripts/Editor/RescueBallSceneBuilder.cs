@@ -297,6 +297,7 @@ namespace tmkoc.balldoormaze.EditorTools
             Stretch(back.rectTransform);
             back.preserveAspect = true;
             back.rectTransform.localScale = Vector3.one * 1.35f;
+            Bind(bgPanel.gameObject.AddComponent<BackgroundFill>(), ("picture", back));   // grows only on extra-wide foldables, while playing
 
             RectTransform levelMain = Stretch(Node("LevelMain", canvas));
             r.camera = levelMain.gameObject.AddComponent<MazeCamera>();
@@ -606,7 +607,7 @@ namespace tmkoc.balldoormaze.EditorTools
                 var t = capText.GetComponent<TextMeshProUGUI>();
                 t.font = font;
                 t.color = StoryInk;   // dark brown: readable on the orange story BG
-                t.enableAutoSizing = true; t.fontSizeMin = 30; t.fontSizeMax = 54;
+                t.enableAutoSizing = true; t.fontSizeMin = 30; t.fontSizeMax = 54; t.fontSize = 54;
                 t.alignment = TextAlignmentOptions.Center;
                 t.textWrappingMode = TextWrappingModes.Normal;
                 PrefabUtility.RecordPrefabInstancePropertyModifications(t);
